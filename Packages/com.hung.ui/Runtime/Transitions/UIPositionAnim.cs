@@ -3,8 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using Hung.UI;
 using DG.Tweening;
-using Sirenix.OdinInspector;
-using Sirenix.Utilities;
 using UnityEngine;
 using Hung.Utilities.Timer;
 
@@ -107,7 +105,7 @@ namespace Hung.UI
             if (tf != null) tf.DOKill();
             animQueue?.Clear();
         }
-        [Button]
+        [ContextMenu("Setup Base Data")]
         public override void SetupBaseData()
         {
             tf ??= GetComponent<Transform>();

@@ -104,7 +104,7 @@ namespace Hung.Tutorial
             {
                 _tutorialData = _data.TutorialDatas[level];
             }
-            // LoadingDatas is optional per level — Odin leaves the dictionary null when the author never
+            // LoadingDatas is optional per level — the dictionary is empty when the author never
             // fills that section in, so it must be null-checked, not just _tutorialData.
             if (_tutorialData?.LoadingDatas == null
                 || !_tutorialData.LoadingDatas.ContainsKey(step)

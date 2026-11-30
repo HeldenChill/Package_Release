@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.1] - 2026-11-30
+
+- Removed Odin Inspector: groups are headers and buttons are context menu items.
+
 ## [0.6.0] - 2026-11-14
 ### Changed
 - Player builds no longer contain AutoTest. `Hung.AutoTest` and `Hung.AutoTest.FakeInput` compile only when `UNITY_EDITOR || HUNG_AUTOTEST` is defined; add `HUNG_AUTOTEST` to the scripting defines of evidence or QA player builds that use `AutoTestPlayerEntrypoint` (`-rcScenario`). Before, every shipping player could be driven by a test run and write an evidence file at a command-line path (BUG-261114-7ee0, owner option A). Assemblies referencing `Hung.AutoTest` from runtime code need the same define constraint.

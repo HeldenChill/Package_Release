@@ -1,5 +1,4 @@
 using Hung.StatusEffect;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Hung.Combat

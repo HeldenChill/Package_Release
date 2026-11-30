@@ -7,7 +7,6 @@
         "Hung.Utilities.STimer",
         "DOTween.Modules",
         "Unity.TextMeshPro",
-        "Sirenix.OdinInspector.Attributes",
         "Unity.Addressables",
         "Unity.ResourceManager"
     ],

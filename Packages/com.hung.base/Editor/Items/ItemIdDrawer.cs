@@ -1,23 +1,24 @@
 using Hung.Base;
-using Sirenix.OdinInspector.Editor;
+using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 
 namespace Hung.Base.Editor
 {
-    [DrawerPriority(DrawerPriorityLevel.SuperPriority)]
-    public sealed class ItemIdDrawer : OdinValueDrawer<ItemId>
+    /// <summary>Property drawer for <see cref="ItemId"/> fields.</summary>
+    [CustomPropertyDrawer(typeof(ItemId))]
+    public sealed class ItemIdDrawer : PropertyDrawer
     {
         private readonly AdvancedDropdownState dropdownState = new AdvancedDropdownState();
 
-        protected override void DrawPropertyLayout(GUIContent label)
+        public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
         {
-            StableIdField.Draw(
-                label,
-                ValueEntry.SmartValue,
-                ItemIdEditorRegistry.Shared.Core,
-                dropdownState,
-                selected => ValueEntry.SmartValue = selected);
+            return StableIdField.GetHeight(property, ItemIdEditorRegistry.Shared.Core);
+        }
+
+        public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+        {
+            StableIdField.Draw(position, property, label, ItemIdEditorRegistry.Shared.Core, dropdownState);
         }
     }
 }

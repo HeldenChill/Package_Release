@@ -6,8 +6,7 @@
         "Hung.DesignPattern",
         "Hung.Utilities.STimer",
         "Hung.Combat.Core",
-        "Hung.Combat",
-        "Sirenix.OdinInspector.Attributes"
+        "Hung.Combat"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

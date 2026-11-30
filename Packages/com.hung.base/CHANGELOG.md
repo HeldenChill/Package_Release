@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.33.0] - 2026-11-30
+
+- Breaking: `StableIdField.Draw` takes a `Rect` and `SerializedProperty`. `ItemIdDrawer`/`AudioIdDrawer` are Unity property drawers. Added `SerializedDictionary`. Removed Odin Inspector.
+
 ## [0.32.5] - 2026-11-26
 ### Changed
 - Re-pinned `com.hung.*` dependencies for the Unity 6.6 compile fix release.

@@ -7,9 +7,6 @@ Damage pipeline + status-effect system, layer L3.
 - **Hung.Combat** — DamageCalculator, DamagePipeline, DamageModifierRegistry, CompositeResistanceProfile.
 - **Hung.StatusEffect** — StatusEffectManager/Factory, 9 effects, synergy resolver + reactions, 2 config SOs.
 
-## Requirements
-- **Sirenix Odin Inspector** (imported paid asset). The StatusEffect config SOs use one Odin attribute; the package will not compile without Odin present.
-
 ## Extension
 The game implements `ICombatDamageable`, `IStatusEffectHost`, `IModStat` on its own character/enemy types. This package references no game code.
 

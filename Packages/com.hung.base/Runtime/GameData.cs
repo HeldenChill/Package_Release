@@ -1,6 +1,5 @@
 using Hung.Base;
 using Hung.Base.Persistence;
-using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -75,9 +74,7 @@ namespace Hung.Base
     public class ItemData
     {
         public ItemId Id;
-        [PreviewField(75)]
         public Sprite Icon;
-        [PreviewField(75)]
         public Sprite ShowIcon;
         public string Name;
         public ITEM_RARITY Rarity;

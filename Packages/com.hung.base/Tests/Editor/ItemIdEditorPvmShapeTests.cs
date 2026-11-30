@@ -53,9 +53,7 @@ namespace Hung.Base.Editor.Tests
         [Test]
         public void ItemIdDrawer_KeepsExactPvmCheckedShape()
         {
-            Type baseType = typeof(ItemIdDrawer).BaseType;
-            Assert.That(baseType.IsGenericType && baseType.GetGenericTypeDefinition().FullName == "Sirenix.OdinInspector.Editor.OdinValueDrawer`1", Is.True);
-            Assert.That(baseType.GetGenericArguments()[0], Is.EqualTo(typeof(ItemId)));
+            Assert.That(typeof(ItemIdDrawer).BaseType, Is.EqualTo(typeof(UnityEditor.PropertyDrawer)));
             Assert.That(typeof(ItemIdDrawer).FullName, Is.EqualTo("Hung.Base.Editor.ItemIdDrawer"));
         }
 

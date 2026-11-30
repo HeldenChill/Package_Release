@@ -9,8 +9,7 @@
         "Hung.Utilities.STimer",
         "Hung.DesignPattern",
         "DOTween.Modules",
-        "Unity.TextMeshPro",
-        "Sirenix.OdinInspector.Attributes"
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

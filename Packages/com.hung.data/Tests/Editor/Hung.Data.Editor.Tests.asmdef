@@ -6,9 +6,6 @@
     "Hung.Base",
     "Hung.Persistence",
     "Hung.Base.Editor",
-    "Sirenix.OdinInspector.Editor",
-    "Sirenix.Serialization",
-    "Sirenix.OdinInspector.Attributes",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],
@@ -17,10 +14,7 @@
   "allowUnsafeCode": false,
   "overrideReferences": true,
   "precompiledReferences": [
-    "nunit.framework.dll",
-    "Sirenix.OdinInspector.Editor.dll",
-    "Sirenix.Serialization.dll",
-    "Sirenix.OdinInspector.Attributes.dll"
+    "nunit.framework.dll"
   ],
   "autoReferenced": false,
   "defineConstraints": ["UNITY_INCLUDE_TESTS"],

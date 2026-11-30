@@ -4,7 +4,6 @@ using System.Linq;
 using Hung.Base;
 using Hung.Base.Editor;
 using NUnit.Framework;
-using Sirenix.OdinInspector.Editor;
 
 namespace Hung.Base.Editor.Tests
 {
@@ -14,12 +13,12 @@ namespace Hung.Base.Editor.Tests
         public void Drawer_IsTheSingleGlobalItemIdDrawerOwner()
         {
             Assert.That(typeof(ItemIdDrawer).BaseType,
-                Is.EqualTo(typeof(OdinValueDrawer<ItemId>)));
+                Is.EqualTo(typeof(UnityEditor.PropertyDrawer)));
 
             Type[] owners = AppDomain.CurrentDomain.GetAssemblies()
                 .SelectMany(assembly => assembly.GetTypes())
                 .Where(type => type.Name == "ItemIdDrawer" &&
-                    type.BaseType == typeof(OdinValueDrawer<ItemId>))
+                    type.BaseType == typeof(UnityEditor.PropertyDrawer))
                 .ToArray();
             Assert.That(owners, Has.Length.EqualTo(1));
             Assert.That(owners[0].Assembly.GetName().Name, Is.EqualTo("Hung.Base.Editor"));

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.0] - 2026-11-30
+
+- Breaking: `TutorialDataSO` serializes through `SerializedDictionary`; tutorials stored in Odin format are not read. Removed Odin Inspector.
+
 ## [0.4.8] - 2026-11-26
 ### Changed
 - Re-pinned `com.hung.*` dependencies for the Unity 6.6 compile fix release.

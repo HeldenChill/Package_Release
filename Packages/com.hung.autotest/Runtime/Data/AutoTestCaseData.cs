@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -8,8 +7,8 @@ namespace Hung.AutoTest
     [CreateAssetMenu(fileName = "AutoTestCase", menuName = "Tools/Auto Test/Auto Test Case")]
     public sealed class AutoTestCaseData : ScriptableObject
     {
-        [ReadOnly] public string testId = "pvm_case";
-        [ReadOnly] public string displayName = "Auto Test Case";
+        public string testId = "pvm_case";
+        public string displayName = "Auto Test Case";
         [TextArea(2, 5)] public string description;
 
         [Header("Scenario")]

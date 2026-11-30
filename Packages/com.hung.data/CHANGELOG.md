@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.16.0] - 2026-11-30
+
+- Breaking: `GameplayData` and `PoolData` dictionaries serialize through `SerializedDictionary`; values stored in Odin format are not read. Removed Odin Inspector and `UnityCompatibleEnumDrawer`.
+
 ## [0.15.7] - 2026-11-26
 ### Changed
 - Re-pinned `com.hung.*` dependencies for the Unity 6.6 compile fix release.

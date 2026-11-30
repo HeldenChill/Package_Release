@@ -4,7 +4,6 @@ using Hung.Base.Init;
 using Hung.LiveOps.PiggyBank;
 using Hung.UI;
 using Hung.Common;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,31 +19,31 @@ namespace Hung.UI
     {
         #region Properties
 
-        [FoldoutGroup("Button")] [SerializeField]
+        [Header("Button")] [SerializeField]
         private Button btnClaim;
 
-        [FoldoutGroup("Pig Control")] [SerializeField]
+        [Header("Pig Control")] [SerializeField]
         private PiggyBankDataSO piggyData;
-        [FoldoutGroup("Pig Control")] [SerializeField]
+        [SerializeField]
         private TextMeshProUGUI txtValue;
-        [FoldoutGroup("Pig Control")] [SerializeField]
+        [SerializeField]
         private Slider sliderProgress;
-        [FoldoutGroup("Pig Control")] [SerializeField]
+        [SerializeField]
         private TextMeshProUGUI txtProgress;
-        [FoldoutGroup("Pig Control")] [SerializeField]
+        [SerializeField]
         private TextMeshProUGUI txtPrice;
-        [FoldoutGroup("Pig Control")] [SerializeField]
+        [SerializeField]
         private GameObject lockClaimIcon;
         
         #endregion
 
         #region DEBUG
         
-        [FoldoutGroup("DEBUG")] [SerializeField]
+        [Header("DEBUG")] [SerializeField]
         private GameObject debugPanel;
-        [FoldoutGroup("DEBUG")] [SerializeField]
+        [SerializeField]
         private Button increaseProgressButton;
-        [FoldoutGroup("DEBUG")] [SerializeField]
+        [SerializeField]
         private Button resetProgressButton;
 
         #endregion
@@ -135,7 +134,7 @@ namespace Hung.UI
 
         #region TEST
 
-        [FoldoutGroup("TESTING")] [Button]
+        [ContextMenu("Try Add Progress")]
         private void TryAddProgress()
         {
             Locator.PiggyBank.IncreasePiggyProgress();
@@ -143,7 +142,7 @@ namespace Hung.UI
             // UIManager.Ins.GetUI<HomeCanvas>()?.SetUpFeatureBtn(FeatureButtonType.PiggyBank);
         }
         
-        [FoldoutGroup("TESTING")] [Button]
+        [ContextMenu("Try Reset Progress")]
         private void TryResetProgress()
         {
             Locator.PiggyBank.ResetPiggyProgress();

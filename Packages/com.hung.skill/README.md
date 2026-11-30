@@ -11,7 +11,6 @@ Game-agnostic skill framework: `BaseSkill` lifecycle, `SkillData` per-level conf
 
 ## Prerequisites
 
-- Sirenix Odin Inspector — `BaseSkill` uses `[Button]` attributes (attribute-only usage, declared in asmdef)
 
 ## Quick start
 

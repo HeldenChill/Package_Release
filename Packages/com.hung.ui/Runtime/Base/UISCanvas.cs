@@ -5,7 +5,6 @@ using System.Collections.Generic;
 namespace Hung.UI
 {
 #if UNITY_EDITOR
-    using Sirenix.OdinInspector;
     using UnityEditor;
     using UnityEditor.U2D;
 #endif
@@ -291,7 +290,7 @@ namespace Hung.UI
             return null;
         }
 #if UNITY_EDITOR
-        [Button(ButtonSizes.Large), HorizontalGroup("Func", 0.3f)]
+        [ContextMenu("Add Atlas Sprite")]
         public virtual void AddAtlasSprite()
         {
             if (spriteAtlas != null)
@@ -308,7 +307,7 @@ namespace Hung.UI
             }
         }
 
-        [Button(ButtonSizes.Large), HorizontalGroup("Func", 0.4f)]
+        [ContextMenu("Update Atlas Sprite Data")]
         public virtual void UpdateAtlasSpriteData()
         {
             List<Sprite> packedSprites = new List<Sprite>();
@@ -348,7 +347,7 @@ namespace Hung.UI
             AssetDatabase.Refresh();
         }
 
-        [Button(ButtonSizes.Large), HorizontalGroup("Func", 0.3f)]
+        [ContextMenu("Get All Anim")]
         public virtual void GetAllAnim()
         {
             anims = GetComponentsInChildren<UIAnim>(true);

@@ -5,7 +5,6 @@ namespace Hung.UI
     using System;
     using System.Collections.Generic;
     using DG.Tweening;
-    using Sirenix.OdinInspector;
 
     public class UIPunchAnim : UIAnim
     {
@@ -25,7 +24,6 @@ namespace Hung.UI
         {
             RectTransform.DOKill();
         }
-        [Button]
         public override void Play(ANIM anim)
         {
             if (!TryBeginOrQueue(anim)) return;
@@ -60,7 +58,7 @@ namespace Hung.UI
             }
         }
 
-        [Button]
+        [ContextMenu("Setup Base Data")]
         public override void SetupBaseData()
         {
             RectTransform ??= GetComponent<RectTransform>();

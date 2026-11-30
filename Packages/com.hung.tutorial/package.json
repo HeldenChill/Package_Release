@@ -1,6 +1,6 @@
 {
   "name": "com.hung.tutorial",
-  "version": "0.4.8",
+  "version": "0.5.0",
   "displayName": "Hung Tutorial",
   "description": "Tutorial graph runtime: state machine, coordinate resolver, hand/callout/video UI, graph editor window.",
   "unity": "2022.3",
@@ -10,8 +10,8 @@
   "dependencies": {
     "com.hung.designpattern": "0.5.4",
     "com.hung.utilities": "0.2.7",
-    "com.hung.base": "0.32.5",
-    "com.hung.data": "0.15.7",
-    "com.hung.ui": "0.10.8"
+    "com.hung.base": "0.33.0",
+    "com.hung.data": "0.16.0",
+    "com.hung.ui": "0.10.9"
   }
 }

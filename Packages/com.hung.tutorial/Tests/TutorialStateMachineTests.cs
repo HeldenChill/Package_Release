@@ -134,13 +134,7 @@ namespace Hung.Tutorial.Tests
 
         private void SetSteps(int level, params TutorialDataSO.ConditionAction[] steps)
         {
-            FieldInfo field = typeof(TutorialDataSO).GetField("tutorialDatas", BindingFlags.Instance | BindingFlags.NonPublic);
-            var map = (Dictionary<int, TutorialDataSO.TutorialData>)field.GetValue(_data);
-            if (map == null)
-            {
-                map = new Dictionary<int, TutorialDataSO.TutorialData>();
-                field.SetValue(_data, map);
-            }
+            Dictionary<int, TutorialDataSO.TutorialData> map = _data.TutorialDatas;
             map[level] = new TutorialDataSO.TutorialData { ConditionActions = new List<TutorialDataSO.ConditionAction>(steps) };
         }
     }

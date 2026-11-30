@@ -6,7 +6,6 @@ using Hung.UI;
 using Hung.Common;
 using DG.Tweening;
 // using MoreMountains.NiceVibrations;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,26 +16,26 @@ namespace Hung.UI
 {
     public class SpinWheelPopup : BasePopup
     {
-        [FoldoutGroup("References")] [SerializeField]
+        [Header("References")] [SerializeField]
         private List<UIItem> listRwItems;
-        [FoldoutGroup("References")] [SerializeField]
+        [SerializeField]
         private TextMeshProUGUI spinStateText;
-        [FoldoutGroup("References")] [SerializeField]
+        [SerializeField]
         private UIButton spinButton;
-        [FoldoutGroup("References")] [SerializeField]
+        [SerializeField]
         private GameObject spinAdsIcon;
-        [FoldoutGroup("References")] [SerializeField]
+        [SerializeField]
         private GameObject spinLockIcon;
-        [FoldoutGroup("References")] [SerializeField]
+        [SerializeField]
         private GameObject freeSpinContainer;
-        [FoldoutGroup("References")] [SerializeField]
+        [SerializeField]
         private TextMeshProUGUI freeSpinCountDownText;
-        [FoldoutGroup("References")] [SerializeField]
+        [SerializeField]
         private Transform wheel;
         
         [SerializeField] private SpinWheelDataSO wheelData;
         
-        [FoldoutGroup("DEBUG")] [SerializeField]
+        [Header("DEBUG")] [SerializeField]
         private Button resetButton;
         
         private bool _isSpinning;
@@ -209,7 +208,7 @@ namespace Hung.UI
         }
         #region TEST
 
-        [Button]
+        [ContextMenu("Reset Wheel Data")]
         private void ResetWheelData()
         {
             FetchSpinData();

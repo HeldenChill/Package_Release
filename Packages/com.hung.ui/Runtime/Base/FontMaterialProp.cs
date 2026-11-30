@@ -1,5 +1,4 @@
 using System.Collections;
-using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
@@ -9,14 +8,12 @@ namespace Hung.Utilities
 {
     public class FontMaterialProp : MonoBehaviour
     {
-        [BoxGroup("Outline")]
+        [Header("Outline")]
         [SerializeField]
         bool isUseOutline;
-        [BoxGroup("Outline")]
         [SerializeField]
         [ColorUsage(true, true)]
         Color outlineColor;
-        [BoxGroup("Outline")]
         [SerializeField]
         float outlineWidth;
 

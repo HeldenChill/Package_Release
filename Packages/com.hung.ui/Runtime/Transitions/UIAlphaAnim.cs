@@ -6,7 +6,6 @@ using UnityEngine;
 namespace Hung.UI
 {
     using DG.Tweening;
-    using Sirenix.OdinInspector;
 
     public class UIAlphaAnim : UIAnim
     {
@@ -59,7 +58,7 @@ namespace Hung.UI
         {
             canvasGroup.alpha = alpha;
         }
-        [Button]
+        [ContextMenu("Setup Base Data")]
         public override void SetupBaseData()
         {
             canvasGroup ??= GetComponent<CanvasGroup>();

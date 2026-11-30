@@ -1,9 +1,7 @@
-using System;
-using System.Linq;
 using Hung.Base;
 using Hung.Base.Editor;
 using NUnit.Framework;
-using Sirenix.OdinInspector.Editor;
+using UnityEditor;
 using UnityEngine;
 
 namespace Hung.Base.Editor.Tests
@@ -16,47 +14,26 @@ namespace Hung.Base.Editor.Tests
 
     public sealed class AudioIdDrawerTests
     {
-        [Test]
-        public void Drawer_IsTheSingleGlobalAudioIdDrawerOwner()
-        {
-            Type drawerType = typeof(AudioIdDrawer);
-            Assert.That(drawerType.BaseType, Is.EqualTo(typeof(OdinValueDrawer<AudioId>)));
-            Assert.That(drawerType.Assembly.GetName().Name, Is.EqualTo("Hung.Base.Editor"));
-
-            var allDrawers = AppDomain.CurrentDomain.GetAssemblies()
-                .SelectMany(a =>
-                {
-                    try { return a.GetTypes(); }
-                    catch { return Array.Empty<Type>(); }
-                })
-                .Where(t => t.IsClass && !t.IsAbstract && typeof(OdinValueDrawer<AudioId>).IsAssignableFrom(t))
-                .ToArray();
-
-            Assert.That(allDrawers.Length, Is.EqualTo(1));
-            Assert.That(allDrawers[0], Is.EqualTo(typeof(AudioIdDrawer)));
-        }
-
-        [Test]
-        public void Odin_ResolvesBothIdDrawers()
+        [TestCase("Sound")]
+        [TestCase("Item")]
+        public void PropertyDrawers_AreResolvedByUnity(string path)
         {
             var holder = ScriptableObject.CreateInstance<IdHolder>();
-            PropertyTree tree = null;
             try
             {
-                tree = PropertyTree.Create(holder);
-                var soundProp = tree.GetPropertyAtPath("Sound");
-                var itemProp = tree.GetPropertyAtPath("Item");
+                SerializedProperty property = new SerializedObject(holder).FindProperty(path);
+                property.isExpanded = true;
+                float oneLine = EditorGUIUtility.singleLineHeight;
+                Assert.That(EditorGUI.GetPropertyHeight(property, true), Is.EqualTo(oneLine),
+                    "Default struct drawing would add a child row.");
 
-                var soundDrawers = soundProp.GetActiveDrawerChain().BakedDrawerArray;
-                var itemDrawers = itemProp.GetActiveDrawerChain().BakedDrawerArray;
-
-                Assert.That(soundDrawers.Any(d => d is AudioIdDrawer), Is.True, "AudioIdDrawer not found in Sound property drawer chain.");
-                Assert.That(itemDrawers.Any(d => d is ItemIdDrawer), Is.True, "ItemIdDrawer not found in Item property drawer chain.");
+                property.FindPropertyRelative("value").stringValue = "zz.missing_id";
+                Assert.That(EditorGUI.GetPropertyHeight(property, true), Is.GreaterThan(oneLine * 2f),
+                    "Unknown ids reserve room for the error box.");
             }
             finally
             {
-                tree?.Dispose();
-                UnityEngine.Object.DestroyImmediate(holder);
+                Object.DestroyImmediate(holder);
             }
         }
     }

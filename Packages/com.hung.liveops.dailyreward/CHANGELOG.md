@@ -1,3 +1,7 @@
+## [0.3.22] - 2026-11-30
+
+- Removed Odin Inspector: groups are headers and buttons are context menu items.
+
 ## [0.3.16] - 2026-11-23
 ### Fixed
 - Popup prefabs no longer reference project art or project data SOs; nested items use com.hung.ui prefabs. Games skin with variants and assign data.

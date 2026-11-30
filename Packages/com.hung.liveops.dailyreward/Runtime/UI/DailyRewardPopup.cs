@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Hung.Base;
 using Hung.Base.Init;
 using Hung.UI;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 using Hung.Data;
@@ -12,24 +11,21 @@ namespace Hung.UI
 {
     public class DailyRewardPopup : BasePopup
     {
-        [FoldoutGroup("Data")]
+        [Header("Data")]
         [SerializeField]
         private DailyRewardDataSO dailyRewardData;
 
-        [FoldoutGroup("References")]
+        [Header("References")]
         [SerializeField]
         private DailyRwComponent[] dailyRwComponents;
-        [FoldoutGroup("References")]
         [SerializeField]
         private DailyFreeRwItem freeRwComponent;
 
-        [FoldoutGroup("DEBUG")]
+        [Header("DEBUG")]
         [SerializeField]
         private GameObject debugPanel;
-        [FoldoutGroup("DEBUG")]
         [SerializeField]
         private Button increaseProgressButton;
-        [FoldoutGroup("DEBUG")]
         [SerializeField]
         private Button resetProgressButton;
 
@@ -131,15 +127,13 @@ namespace Hung.UI
         }
         #region TESTING
 
-        [FoldoutGroup("TESTING")]
-        [Button]
+        [ContextMenu("Increase Progress")]
         private void IncreaseProgress()
         {
             SetUpDailyReward();
         }
 
-        [FoldoutGroup("TESTING")]
-        [Button]
+        [ContextMenu("Reset Progress")]
         private void ResetProgress()
         {
             SetUpDailyReward();

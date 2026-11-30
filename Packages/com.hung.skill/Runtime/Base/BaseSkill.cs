@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -60,7 +59,7 @@ namespace Hung.Skill
             skillTimer = TimerManager.Ins.PopSTimer();
         }
         
-        [Button("Execute")]
+        [ContextMenu("Execute")]
         public virtual void SkillExecute()
         {
             isExecute = true;

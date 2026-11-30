@@ -6,7 +6,6 @@ using UnityEngine;
 namespace Hung.UI
 {
     using DG.Tweening;
-    using Sirenix.OdinInspector;
 
     public class UIScaleAnim : UIAnim
     {
@@ -27,7 +26,6 @@ namespace Hung.UI
         {
             RectTransform.DOKill();
         }
-        [Button]
         public override void Play(ANIM anim)
         {
             if (!TryBeginOrQueue(anim)) return;
@@ -59,7 +57,7 @@ namespace Hung.UI
             }
         }
         
-        [Button]
+        [ContextMenu("Setup Base Data")]
         public override void SetupBaseData()
         {
             RectTransform ??= GetComponent<RectTransform>();

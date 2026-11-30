@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.10.8] - 2026-11-30
+
+- Re-pinned com.hung dependencies to their Odin-free versions.
+
 ## [0.10.7] - 2026-11-26
 ### Changed
 - Re-pinned `com.hung.*` dependencies for the Unity 6.6 compile fix release.

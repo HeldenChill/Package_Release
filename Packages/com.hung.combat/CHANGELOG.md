@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.7] - 2026-11-30
+
+- Removed Odin Inspector: groups are headers and buttons are context menu items.
+
 ## [0.6.6] - 2026-11-26
 ### Changed
 - Re-pinned `com.hung.*` dependencies for the Unity 6.6 compile fix release.

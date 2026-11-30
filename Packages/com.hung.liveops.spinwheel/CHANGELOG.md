@@ -1,3 +1,7 @@
+## [0.3.21] - 2026-11-30
+
+- Removed Odin Inspector: groups are headers and buttons are context menu items.
+
 ## [0.3.15] - 2026-11-23
 ### Fixed
 - Popup prefab no longer references project art, VFX material or data SO, and loses a missing-script component on Fx_Rotate. Games skin with variants and assign data.

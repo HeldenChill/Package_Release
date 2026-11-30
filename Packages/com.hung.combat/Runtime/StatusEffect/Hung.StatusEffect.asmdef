@@ -6,8 +6,7 @@
         "Hung.Base",
         "Hung.Data",
         "Hung.DesignPattern",
-        "Hung.Utilities.STimer",
-        "Sirenix.OdinInspector.Attributes"
+        "Hung.Utilities.STimer"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

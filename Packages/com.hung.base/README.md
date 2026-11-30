@@ -71,7 +71,7 @@ Registry conflict diagnostics refresh when the shared definition scan is invalid
 1. **Struct:** Create `<Thing>Id : IStableId, IEquatable<<Thing>Id>, IComparable<<Thing>Id>` copying `AudioId` (serialized `string value`, strict grammar validation, Parse/TryParse, equality, comparisons).
 2. **Converters:** Create `<Thing>IdJsonConverter : StableIdJsonConverter<<Thing>Id>` and `<Thing>IdTypeConverter : StableIdTypeConverter<<Thing>Id>` subclasses.
 3. **Constants:** Create a public static class `Base<Thing>Ids` with standard package id constants.
-4. **Drawer:** Create `<Thing>IdDrawer : OdinValueDrawer<<Thing>Id>` copying `AudioIdDrawer` (using `StableIdField.Draw` and `StableIdEditorRegistry<<Thing>Id>.Shared`).
+4. **Drawer:** Create `<Thing>IdDrawer : PropertyDrawer` copying `AudioIdDrawer` (using `StableIdField.Draw` and `StableIdEditorRegistry<<Thing>Id>.Shared`).
 5. **Registration:** Create `[InitializeOnLoad] internal static class Base<Thing>IdsEditorRegistration` that registers `new StableIdConstantsSource<<Thing>Id>(typeof(Base<Thing>Ids))` with `StableIdEditorRegistry<<Thing>Id>.RegisterSource`.
 
 ## Persistence Contract

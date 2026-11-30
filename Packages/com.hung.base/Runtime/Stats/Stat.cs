@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SStats
@@ -30,7 +29,6 @@ namespace SStats
 			}
 		}
 		[SerializeField]
-		[ReadOnly]
 		protected List<StatModifier> statModifiers;
 		public readonly ReadOnlyCollection<StatModifier> StatModifiers;
 		public Stat()

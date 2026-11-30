@@ -11,7 +11,6 @@ Tutorial graph runtime: state machine driving a `TutorialGraphSO`/`TutorialDataS
 
 ## Prerequisites
 
-- Sirenix Odin Inspector (attribute-only, declared in asmdef)
 - DOTween (Asset Store)
 - TextMeshPro (`Unity.TextMeshPro`, Unity 6 built-in)
 

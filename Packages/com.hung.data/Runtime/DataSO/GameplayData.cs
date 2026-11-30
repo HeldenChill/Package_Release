@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Hung.Base;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 /// <summary>
@@ -10,7 +9,7 @@ using UnityEngine;
 /// <c>GameplayData.asset</c> instances keep deserializing.
 /// </summary>
 [CreateAssetMenu(fileName = "GameplayData", menuName = "ScriptableObjects/Gameplay")]
-public partial class GameplayData : SerializedScriptableObject
+public partial class GameplayData : ScriptableObject
 {
     [SerializeField]
     private int maxHearts;
@@ -22,5 +21,5 @@ public partial class GameplayData : SerializedScriptableObject
     private int reviveHeartCost;
     public int ReviveHeartCost => reviveHeartCost;
     [SerializeField]
-    private Dictionary<ItemId, int> itemIdToMaxQuantity = new();
+    private SerializedDictionary<ItemId, int> itemIdToMaxQuantity = new();
 }

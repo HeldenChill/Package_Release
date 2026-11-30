@@ -1,5 +1,5 @@
+using Hung.Base;
 using Hung.DesignPattern;
-using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,13 +7,13 @@ using UnityEngine;
 namespace Hung.Data
 {
     [CreateAssetMenu(fileName = "PoolData", menuName = "ScriptableObjects/Pool")]
-    public class PoolData : SerializedScriptableObject
+    public class PoolData : ScriptableObject
     {
         [SerializeField]
-        Dictionary<PoolType, GameUnit> units;
-        public Dictionary<PoolType, GameUnit> Units => units;
+        SerializedDictionary<PoolType, GameUnit> units = new();
+        public Dictionary<PoolType, GameUnit> Units => units.Value;
         [SerializeField]
-        Dictionary<VFX, ParticleSystem> vfxs;
-        public Dictionary<VFX, ParticleSystem> VFXs => vfxs;
+        SerializedDictionary<VFX, ParticleSystem> vfxs = new();
+        public Dictionary<VFX, ParticleSystem> VFXs => vfxs.Value;
     }
 }
