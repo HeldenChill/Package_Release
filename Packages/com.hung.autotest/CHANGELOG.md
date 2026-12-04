@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.2] - 2026-12-04
+### Fixed
+- `NoFatalFailureUntilTimeout` cases no longer fail with `AUTOTEST_DEADLINE_EXCEEDED` when they run clean to the timeout. The hard deadline was checked before the pass condition at the same instant, so every clean type-4 case was reported failed (PvM BUG-261204-dce8). Decision in `AutoTestRunner.IsDeadlinePass`.
+
 ## [0.6.1] - 2026-11-30
 
 - Removed Odin Inspector: groups are headers and buttons are context menu items.

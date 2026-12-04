@@ -659,6 +659,10 @@ namespace Hung.AutoTest
                 float now = Time.realtimeSinceStartup;
                 if (now >= caseDeadline)
                 {
+                    // Reaching the timeout IS the pass for NoFatalFailureUntilTimeout; without this the
+                    // deadline (checked first) failed every clean type-4 case.
+                    if (IsDeadlinePass(testCase, context.HasFatalFailure))
+                        break;
                     context.AddFailure(AutoTestFailure.Create(
                         "Timeout",
                         "AUTOTEST_DEADLINE_EXCEEDED",
@@ -827,6 +831,13 @@ namespace Hung.AutoTest
 
             return AutoTestStatus.Passed;
         }
+
+        /// <summary>True when hitting the case deadline means the case passed rather than timed out.</summary>
+        public static bool IsDeadlinePass(AutoTestCaseData testCase, bool hasFatalFailure)
+            => testCase != null
+               && testCase.passCondition != null
+               && testCase.passCondition.type == AutoTestPassConditionType.NoFatalFailureUntilTimeout
+               && !hasFatalFailure;
 
         private static bool IsPassConditionMet(AutoTestCaseData testCase, RuntimeSnapshot snapshot)
         {
