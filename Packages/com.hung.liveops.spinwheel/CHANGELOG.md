@@ -1,3 +1,8 @@
+## [0.3.22] - 2026-12-07
+
+### Changed
+- Re-pinned `com.hung.ui` to 0.10.10.
+
 ## [0.3.21] - 2026-11-30
 
 - Removed Odin Inspector: groups are headers and buttons are context menu items.

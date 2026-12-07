@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.13] - 2026-12-07
+
+### Changed
+- Re-pinned `com.hung.ui` to 0.10.10.
+
 ## [0.5.12] - 2026-11-30
 
 - Re-pinned com.hung dependencies to their Odin-free versions.

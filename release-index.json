@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T05:27:06Z",
+  "generatedAt": "2026-12-07T10:54:53Z",
   "packages": {
     "com.hung.ai": "0.2.2",
     "com.hung.audio": "0.4.11",
@@ -12,11 +12,11 @@
     "com.hung.designpattern": "0.5.4",
     "com.hung.diagnostics": "0.2.2",
     "com.hung.framework": "0.1.2",
-    "com.hung.liveops.dailygift": "0.5.12",
-    "com.hung.liveops.dailyreward": "0.3.22",
+    "com.hung.liveops.dailygift": "0.5.13",
+    "com.hung.liveops.dailyreward": "0.3.23",
     "com.hung.liveops.energy": "0.2.21",
-    "com.hung.liveops.piggybank": "0.4.23",
-    "com.hung.liveops.spinwheel": "0.3.21",
+    "com.hung.liveops.piggybank": "0.4.24",
+    "com.hung.liveops.spinwheel": "0.3.22",
     "com.hung.persistence": "0.2.1",
     "com.hung.services.ads": "0.10.8",
     "com.hung.services.analytics": "0.7.11",
@@ -25,8 +25,8 @@
     "com.hung.sync": "0.2.0",
     "com.hung.sync.simulator": "0.1.2",
     "com.hung.tools": "0.13.1",
-    "com.hung.tutorial": "0.6.0",
-    "com.hung.ui": "0.10.9",
+    "com.hung.tutorial": "0.6.1",
+    "com.hung.ui": "0.10.10",
     "com.hung.utilities": "0.2.7"
   },
   "publicRoots": [
@@ -58,7 +58,7 @@
     "com.hung.ui",
     "com.hung.utilities"
   ],
-  "releaseTag": "release-2026.12.07.1",
+  "releaseTag": "release-2026.12.07.2",
   "schemaVersion": 1,
-  "sourceCommit": "28ca7426b7006e4a5b5151de7939cacaee6b0ddf"
+  "sourceCommit": "b3a9e5544ac9fcc2b6fd6e758ce0ac1fd5ded1e9"
 }

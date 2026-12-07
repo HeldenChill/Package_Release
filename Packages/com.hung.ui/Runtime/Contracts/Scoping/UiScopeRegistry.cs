@@ -31,6 +31,9 @@ namespace Hung.UI.Scoping
         // Reused across Enter calls so a transition allocates nothing. A nested Enter (a canvas whose
         // close changes scope) gets a fresh list, so the outer snapshot is never overwritten.
         readonly List<IScopedUi> _closing = new();
+
+        // Destroyed canvases found during Enter; reused so a transition allocates nothing.
+        readonly List<IScopedUi> _dead = new();
         bool _entering;
 
         /// <summary>
@@ -49,8 +52,18 @@ namespace Hung.UI.Scoping
             {
                 foreach (KeyValuePair<IScopedUi, UiScopePath> entry in _bound)
                 {
+                    // A canvas opened under an inactive parent never runs Awake, so Unity never calls
+                    // its OnDestroy (the unregister) when that hierarchy is destroyed. Drop it here
+                    // instead of closing a destroyed object.
+                    if (entry.Key is Object unityObject && unityObject == null)
+                    {
+                        _dead.Add(entry.Key);
+                        continue;
+                    }
                     if (entry.Key.Scope.ShouldCloseOn(entry.Value, path)) closing.Add(entry.Key);
                 }
+                for (int i = 0; i < _dead.Count; i++) _bound.Remove(_dead[i]);
+                _dead.Clear();
 
                 // Iterate a snapshot: OnScopeExit reaches UICanvas.Close, which unregisters, and
                 // mutating _bound mid-foreach would throw and leave the rest of the popups open.

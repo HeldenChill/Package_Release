@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.10.10] - 2026-12-07
+
+### Fixed
+- `UiScopeRegistry.Enter` skips and drops canvases that were destroyed without unregistering (a canvas opened under an inactive parent never runs Awake, so Unity never calls its `OnDestroy`). A scope change no longer throws `MissingReferenceException` from `UICanvas.Deactivate`.
+
 ## [0.10.9] - 2026-11-30
 
 - Removed Odin Inspector: groups are headers and buttons are context menu items.

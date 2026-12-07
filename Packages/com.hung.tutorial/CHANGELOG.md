@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.1] - 2026-12-07
+
+### Changed
+- Re-pinned `com.hung.ui` to 0.10.10.
+
 ## [0.6.0] - 2026-12-07
 
 ### Breaking

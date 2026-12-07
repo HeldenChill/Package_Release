@@ -85,7 +85,21 @@ namespace Hung.Base.Tests
         public void TearDown()
         {
             Hung.Base.ServiceSlots.Unregister<IUIService>(Hung.Base.ServiceSlots.Get<IUIService>());
+            if (gameObject != null) UnityEngine.Object.DestroyImmediate(gameObject);
+        }
+
+        [Test]
+        public void Scope_change_skips_and_drops_a_canvas_destroyed_without_unregistering()
+        {
+            // A canvas opened under an inactive parent never gets Awake, so Unity never calls its
+            // OnDestroy (the unregister). EditMode DestroyImmediate reproduces that: no OnDestroy.
+            registry.Enter(UiScopePath.Of("Home/Shop"));
+            canvas.Open();
             UnityEngine.Object.DestroyImmediate(gameObject);
+
+            Assert.DoesNotThrow(() => registry.Enter(UiScopePath.Of("Gameplay")));
+            Assert.AreEqual(0, canvas.Closed, "a destroyed canvas must not be closed");
+            Assert.DoesNotThrow(() => registry.Enter(UiScopePath.Of("Home")));
         }
 
         [Test]
