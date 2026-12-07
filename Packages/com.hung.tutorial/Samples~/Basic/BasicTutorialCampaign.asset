@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 914b89a42edf0e443b144ca17e70a05b, type: 3}
+  m_Name: BasicTutorialCampaign
+  m_EditorClassIdentifier:
+  contentVersion: 1
+  campaignId: sample
+  flows:
+  - id: sample.first_click
+    kind: 3
+    startNodeId: sample.start
+    eligibilityFact:
+    nextFlowId:
+    nodes:
+    - id: sample.start
+      typeId: wait.fact
+      durableCheckpoint: 1
+      interactionPolicy: 0
+      targetKey:
+      arguments:
+      - key: fact
+        value: sample.ready
+      edges:
+      - outcome: success
+        nextNodeId: sample.guide
+    - id: sample.guide
+      typeId: present
+      durableCheckpoint: 0
+      interactionPolicy: 0
+      targetKey:
+      arguments:
+      - key: presentation
+        value: hand.point
+      - key: target
+        value: sample.button
+      edges:
+      - outcome: success
+        nextNodeId: sample.restrict
+    - id: sample.restrict
+      typeId: control
+      durableCheckpoint: 0
+      interactionPolicy: 0
+      targetKey:
+      arguments:
+      - key: policy
+        value: RestrictTargets
+      - key: targets
+        value: sample.button
+      edges:
+      - outcome: success
+        nextNodeId: sample.click
+    - id: sample.click
+      typeId: wait.fact
+      durableCheckpoint: 1
+      interactionPolicy: 0
+      targetKey:
+      arguments:
+      - key: fact
+        value: sample.clicked
+      edges:
+      - outcome: success
+        nextNodeId: sample.done
+    - id: sample.done
+      typeId: complete
+      durableCheckpoint: 0
+      interactionPolicy: 0
+      targetKey:
+      arguments: []
+      edges: []
+  migrations: []

@@ -1,0 +1,21 @@
+{
+    "name": "Hung.Tutorial.Samples.Basic",
+    "rootNamespace": "",
+    "references": [
+        "GUID:75f001829eed425bb54542b6f4bbea75",
+        "GUID:da39eb6fd5a3408ca7ac7edfa0c1aab0",
+        "GUID:27fb64647fc040f18986989de8aa6cf7",
+        "GUID:671e3b7fb8424e069d875c8087b00ac4",
+        "Unity.ugui",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

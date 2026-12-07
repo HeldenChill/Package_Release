@@ -1,0 +1,22 @@
+{
+    "name": "Hung.Tutorial.AutoTest",
+    "rootNamespace": "Hung.Tutorial.AutoTest",
+    "references": [
+        "GUID:75f001829eed425bb54542b6f4bbea75",
+        "GUID:da39eb6fd5a3408ca7ac7edfa0c1aab0",
+        "GUID:73b8342a7a4b90a4390b8a0f448c33da",
+        "GUID:7a8741ae7ac557547865b3af6b977109",
+        "GUID:4e22312921d9b6a46bf1f4e791631352"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": ["HUNG_TUTORIAL_AUTOTEST"],
+    "versionDefines": [
+        { "name": "com.hung.autotest", "expression": "0.6.0", "define": "HUNG_TUTORIAL_AUTOTEST" }
+    ],
+    "noEngineReferences": false
+}

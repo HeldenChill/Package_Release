@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.6.0] - 2026-12-07
+
+### Breaking
+- Removed the legacy v1 tutorial runtime: `TutorialManager`, `TutorialStateMachine`, `TutorialRegistry`, `TutorialUIController`, `TutorialCoordinateResolver`, `TutorialStepContext`, `Trigger`, `TutorialDataSO`, `TutorialGraphSO`, the legacy graph editor (`Hung.Tutorial.Editor` assembly) and the legacy tests (`Hung.Tutorial.Tests` assembly).
+- UI canvases dropped their v1 entry points (`TutorialActionsCanvas.PlayAction`, `CallOutCanvas.Active/Target`, `ShowContentPopup.isClose/IsConfirmButtonClicked/PrepareVideo(VideoClip)`).
+
+### Added
+- V2 platform: `Hung.Tutorial.Core` (engine-free graph runtime), `Hung.Tutorial.Unity` (`TutorialRuntimeHost`, campaign assets), `Runtime/Defaults` adapters, `Hung.Tutorial.Editor.V2` (CSV importer, graph window), `Samples~/Basic`.
+- `Hung.Tutorial.Kit`: `TutorialFactSource`, `TutorialEventBridge`, `TutorialTargetResolver`, `TutorialCommandBus`, `StageSessionTutorialProgressStore`, `TutorialProgressMetadataAccess`, drag/world-highlight targets, `TutorialPresentationKeys`, `TutorialUiBridge` (canvases acquired through `Hung.UI.IUIAcquisitionService`), `TutorialWorldTargetAnchor` (`ITutorialWorldProjector` seam).
+- `Hung.Tutorial.AutoTest` (compiled only when `com.hung.autotest` >= 0.6.0 is present): action registry, fact waiter, observation journal, runtime snapshot, state/cleanup assertions, EventSystem click/drag executors, semantic target guard, isolated progress reset.
+- Multi-callout UI: `TutorialCalloutSettings`, `TutorialDragHandPose`, `TutorialSoftLockCallout`, `TutorialMaskRaycastImage`, `CalloutMultiGradient` shader/material.
+- `ShowContentPopup.UserClosed` static event (popup id), raised once per user-confirmed close.
+
 ## [0.5.0] - 2026-11-30
 
 - Breaking: `TutorialDataSO` serializes through `SerializedDictionary`; tutorials stored in Odin format are not read. Removed Odin Inspector.

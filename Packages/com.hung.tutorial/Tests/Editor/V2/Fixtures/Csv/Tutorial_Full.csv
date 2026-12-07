@@ -1,0 +1,51 @@
+Nếu user drop ở bước nào thì sẽ lặp lại bước đó ở lần sau vào lại,,,,,,
+Dev dựa vào điểm bắt đầu và điểm kết thúc để tracking users,,,,,,
+ID step,Tên,Diễn ra ở đâu khi nào,Miêu tả chi tiết,Điểm bắt đầu,Điểm kết thúc,Link figma
+"Note lúc này nút reroll sẽ bị tắt đi, không cho user dùng cho đến khi kịch bản cho bật lên
+",,,,,,
+Tut_1,Summon Dog,Diễn ra trong gameplay ,"- Khi người chơi mở game thì sẽ bắt đầu luôn ở stage 1 - Chapter 1
+- Spawn ra chính xác  2 Puppy và 1 Chicks
+- Hoãn bộ đếm time
+- Force mua Puppy và đặt vào vị trí cho sẵn 
+- Visual thể hiện sẽ có hình ngón tay di chuyển và highlight ở các điểm quan trọng",Khi người chơi bắt đầu drag Pet Puppy,Khi người chơi đặt pet Puppy vào đúng vị trí của nó,Tower Defense Prototype – Figma
+Tut_2,Merge Pet,Diễn ra trong gameplay ,Force user mua và merge Puppy,Khi người chơi bắt đầu drag Pet Puupy,Khi người chơi merge Puppy lên level 2,
+Tut_3,Start Battle,Diễn ra trong gameplay ,"- Highlight nút start battle 
+- Có ngón tay chỉ 
+- Bắt đầu bật bộ đếm giờ
+- Không Force ",Khi button start được highlight,Khi wave 1 bắt đầu,
+Tut_4,Support item,Diễn ra trong gameplay ,"Trước đó đảm bảo không spawn ra support item chỉ spawn ra Pet 
+Tại đầu wave 3 tại đây lần đầu spawn ra 1 support item là Sushi 
+Hướng dẫn người chơi đặt Sushi vào 1 ô cạnh Puppy
+
+",Khi user drag sushi,Khi user đặt sushi ở đúng vị trí của nó,
+Tut_5,Milestone reward,Diễn ra ở Home menu,"- Sau khi người chơi hoàn thành stage 1 - chapter 1 và load về home
+- Force nhận phần thưởng milestone 
+",Khi bắt đầu có diễn hoạt,Khi user nhận thưởng thành công,
+Tut_6,Playmore,Diễn ra ở Home menu,"- Đổi từ popup của stage 1 sang stage 2
+- Hiện highlight chơi tiếp stage 2  ( ko force)",,,
+Tut_7,Enemies info,Diễn ra trong gameplay ,Sau khi người chơi load vào stage 2 - Chapter 1 - Wave 7 force user bấm vào nút enemies info,Khi button enemies info được highlight,Khi người chơi tắt popup đi ,
+Tut_8,Buff Tile,Diễn ra trong gameplay ,"Sau khi người chơi load vào stage 3 - Chapter 1, Làm vfx hightlight họ bấm vào xem thông tin của tile buff
+  ",Khi bắt đầu có diễn hoạt,Khi người chơi bấm vào tile ,
+Tut_9,Gatcha item,Diễn ra ở Home menu,Sau khi người chơi hoàn thành được stage 3 - Chapter 1 force bấm vào shop - hệ thống đưa thẳng đến màn gatcha sau đó hướng dẫn gatcha item,Khi tab Shop được highlight,Khi người chơi ấn nút gatcha item,
+Tut_10,Equip item step 1,Diễn ra trong màn Hero,Ngay sau khi người chơi confirm nhận item - force  người chơi ấn vào tab Hero,Khi tab Hero được highlight,Khi người chơi chuyển thành công sang Tab Hero,
+Tut_11,Equip item step 2,Diễn ra trong màn Hero,Hướng dẫn người chơi ấn vào item và equip item vừa gatcha ra được,Khi item được Highlight,Khi item được equip thành công,
+Tut_12,Gợi ý trở về Home để chơi tiếp,Có bàn tay trỏ vào Home nhưng ko force,Nếu người chơi về Home thì highlight vào nút chơi stage 4,,,
+Tut_13,Upgrade Pet,Diễn ra ở Home menu,"Sau khi người chơi hoàn thành stage 4 Chapter 1 sau khi hiện popup mở khóa Seal thì force users bấm vào Pet, chọn Seal sau đó nâng cấp nó lên level 2",Khi button Pets được highlight,Khi người chơi nâng cấp Seal thành công,
+Tut_14,Gợi ý trở về Home để chơi tiếp,Có bàn tay trỏ vào Home nhưng ko force,Nếu người chơi về Home thì highlight vào nút chơi tiếp chapter 2,Khi popup xuất hiện,Khi user tắt popup,
+Tut_15,Gatcha ,Sau khi user hoàn thành Chapter 1,"Force user bấm vào shop, sau đó hướng dẫn gatcha lần đầu ( gatcha Pet)",Khi button shop được highlight,Khi người chơi mở thành công rương gatcha ,
+Tut_16,Equip Pet,Hướng dẫn lắp Pet Peacock thay cho Dog,Force users bấm vào nút equip và hướng dẫn họ equip vào slot có Dog,Khi button equip được highlight,sau khi người chơi equip thành công,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,
+"Tutorial tình huống, chỉ phát trong trường hợp cụ thể",,,,,,
+Tut_opt_1,Skill tree,Diễn ra ở Tab skill tree,Khi người chơi bấm vào tab skill tree,Khi user vào tab skill tree lần đầu,Khi user tắt popup,
+Tut_opt_2,Ascension,Khi có Pet đang ở cấp độ merge 3 trong gameplay và đủ tiền để ascend,"Hướng dẫn user bấm vào Pet đó để hiện ra bảng thông tin
+Dùng ngón tay highlight nút ascension",Khi có Pet cấp merge 3 lần đầu tiên,Khi user bấm vào nút ascension,
+Tut_opt_3,Relocate,"Khi người chơi bấm lần đầu vào skill relocate thì pause hẳn game lại 
+Hiện popup show cách sử dụng skill bằng video trước","- Video này phải thể hiện được rõ việc người chơi có thể drag hoặc tap để đổi vị trí Pet
+- Thể hiện rõ được cách hủy lệnh",,,

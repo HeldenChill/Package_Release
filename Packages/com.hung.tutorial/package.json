@@ -1,8 +1,8 @@
 {
   "name": "com.hung.tutorial",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "displayName": "Hung Tutorial",
-  "description": "Tutorial graph runtime: state machine, coordinate resolver, hand/callout/video UI, graph editor window.",
+  "description": "Tutorial V2 platform: engine-free graph runtime (Core), Unity host and default adapters, CSV/graph authoring tools, a Kit of generic game adapters (fact source, command bus, target resolver, progress stores, UI bridge, world target anchor), hand/callout/content-popup UI, and optional AutoTest glue.",
   "unity": "2022.3",
   "keywords": [
     "layer:4"
@@ -13,5 +13,12 @@
     "com.hung.base": "0.33.0",
     "com.hung.data": "0.16.0",
     "com.hung.ui": "0.10.9"
-  }
+  },
+  "samples": [
+    {
+      "displayName": "Basic",
+      "description": "Standalone scene: one flow, one hand-point step, default UGUI presenter.",
+      "path": "Samples~/Basic"
+    }
+  ]
 }

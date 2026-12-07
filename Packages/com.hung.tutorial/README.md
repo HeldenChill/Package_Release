@@ -2,38 +2,58 @@
 
 ## Purpose
 
-Tutorial graph runtime: state machine driving a `TutorialGraphSO`/`TutorialDataSO` graph, coordinate resolver for pointing at world/UI targets, and hand/callout/video UI components. Ships with a graph editor window for authoring tutorial flows.
+Tutorial V2 platform for Unity games: an engine-free graph runtime, a Unity host, authoring tools
+(CSV importer, graph window), a Kit of generic game adapters, hand/callout/content-popup UI, and
+optional AutoTest glue. 0.6.0 removed the legacy v1 runtime (see CHANGELOG).
 
 ## Layer + dependencies
 
 - Layer: `4`
-- Dependencies: `com.hung.designpattern` 0.2.0, `com.hung.utilities` 0.1.0, `com.hung.base` 0.7.0, `com.hung.data` 0.3.0, `com.hung.ui` 0.1.0
+- Dependencies: `com.hung.designpattern`, `com.hung.utilities`, `com.hung.base`, `com.hung.data`, `com.hung.ui` (pins in `package.json`)
+- Optional: `com.hung.autotest` >= 0.6.0 turns on `Hung.Tutorial.AutoTest` (`HUNG_TUTORIAL_AUTOTEST`)
 
 ## Prerequisites
 
-- DOTween (Asset Store)
-- TextMeshPro (`Unity.TextMeshPro`, Unity 6 built-in)
+- DOTween (Asset Store) — used by the UI canvases
+- TextMeshPro (`Unity.TextMeshPro`)
 
-## Quick start
+## Assemblies
 
-Author a `TutorialGraphSO` via the graph editor window, register it with `TutorialRegistry`, and drive playback through `TutorialManager` — `TutorialStateMachine` advances `TutorialStepContext`s, `TutorialCoordinateResolver` resolves each step's target, and `TutorialUIController` shows the corresponding hand/callout/video UI.
+| Assembly | Contents |
+|---|---|
+| `Hung.Tutorial.Core` | Graph runtime, handlers, ports (`ITutorialFactSource`, `ITutorialCommandBus`, `ITutorialTargetResolver`, `ITutorialProgressStore`, `ITutorialAnalytics`, `ITutorialPresenter`, `IInteractionController`). No engine references. |
+| `Hung.Tutorial.Unity` | `TutorialRuntimeHost`, `TutorialCampaignSO`, default adapters (`Runtime/Defaults`) |
+| `Hung.Tutorial` | UI canvases: `TutorialActionsCanvas`, `CallOutCanvas`, `ShowContentPopup` and helpers |
+| `Hung.Tutorial.Kit` | Generic game adapters: fact source, event bridge, target resolver, command bus, progress stores, `TutorialUiBridge`, `TutorialWorldTargetAnchor` |
+| `Hung.Tutorial.AutoTest` | Optional AutoTest glue |
+| `Hung.Tutorial.Editor.V2` | CSV importer, graph editor window |
 
-## Public API index
+## Adopting in a new game
 
-- `TutorialManager` — top-level facade for starting/advancing tutorials
-- `TutorialGraphSO` / `TutorialDataSO` — graph + step data ScriptableObjects
-- `TutorialStateMachine` / `TutorialStepContext` — playback state machine
-- `TutorialCoordinateResolver` — resolves world/UI target coordinates per step
-- `TutorialRegistry` — registers/looks up available tutorial graphs
-- `TutorialUIController` — drives hand/callout/video UI for the active step
-- `Trigger.cs` — collider-trigger event relay into the tutorial flow
+A game implements five ports and hands them to `TutorialRuntimeHost`. The Kit covers most of
+each; PetVsMonster's files are the worked examples.
 
-## Known limitations / sharp edges
+| Port | Start from | PetVsMonster example |
+|---|---|---|
+| `ITutorialFactSource` | `Kit.TutorialFactSource` + `Kit.TutorialEventBridge` (publish game events as facts) | `PvmTutorialFactSource.cs`, `PvmTutorialEventBridge.cs` |
+| `ITutorialCommandBus` | `Kit.TutorialCommandBus` (register game commands by id) | `PvmTutorialCommandBus.cs` |
+| `ITutorialTargetResolver` | `Kit.TutorialTargetResolver` (register target keys to `RectTransform`s or world anchors) | `PvmTutorialTargetResolver.cs`, `PvmTutorialWorldTargetAnchor.cs` |
+| `ITutorialProgressStore` | Your save system (`Core` `InMemoryTutorialProgressStore` for tests), wrapped by `Kit.StageSessionTutorialProgressStore` for in-stage lessons | `PvmStageSessionTutorialProgressStore.cs` |
+| `ITutorialAnalytics` | Your analytics SDK adapter | `PvmTutorialAnalyticsAdapter.cs` |
 
-- The graph editor window (`Runtime/Editor/TutorialGraphEditorWindow.cs`) currently lives under `Runtime/` — Stage A Ph3 Task 3.6 splits it into a proper `Editor/` assembly; until that lands, whole-file `#if UNITY_EDITOR` guards are the (non-conformant, tracked) status quo.
-- Broken node-reference validation for the graph asset needs Unity asset loading and is deferred to the Ph5/C2 AutoTest validator wrapper, not the filesystem-only python validator.
-- No automated tests exist yet for this package.
+Presentation: either the sample's `UGuiTutorialPresenter`, or `Kit.TutorialUiBridge` with the
+package canvases. The bridge loads canvases through `Hung.UI.IUIAcquisitionService` (addresses
+default to `UI/Hung.UI.<Canvas>.prefab`; override in the constructor), so the game authors the three
+canvas prefabs with its own art. World targets need an `ITutorialWorldProjector`
+(`TutorialWorldTargetAnchor.DefaultProjector`) and, for grid cells, a subclass overriding
+`TryGetCellWorldPosition`. `ShowContentPopup.UserClosed` reports user-confirmed popup closes;
+re-raise it on the game's event bus if flows gate on it.
 
 ## Samples
 
-None.
+- `Basic` — standalone scene, one flow, default UGUI presenter, no game dependencies.
+
+## Known limitations / sharp edges
+
+- The package ships no canvas prefabs: the PetVsMonster prefabs use game art. Author your own.
+- `TutorialAutoTestScript` and prerequisite types are game content and stay in the game.

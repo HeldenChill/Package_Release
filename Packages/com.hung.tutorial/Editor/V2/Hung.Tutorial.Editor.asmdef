@@ -1,0 +1,19 @@
+{
+    "name": "Hung.Tutorial.Editor.V2",
+    "rootNamespace": "",
+    "references": [
+        "GUID:75f001829eed425bb54542b6f4bbea75",
+        "GUID:da39eb6fd5a3408ca7ac7edfa0c1aab0"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

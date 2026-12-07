@@ -1,0 +1,10 @@
+,Nếu user drop ở bước nào thì sẽ lặp lại bước đó ở lần sau vào lại,,,,,,
+,Dev dựa vào điểm bắt đầu và điểm kết thúc để tracking users,,,,,,
+Step,ID ,Tên,Diễn ra ở đâu khi nào,Miêu tả chi tiết,Điểm bắt đầu,Điểm kết thúc,Link figma
+1,Tut_1,Summon Puppy,Where1,Desc1,Start1,End1,Figma1
+2,Tut_3,Start Battle,Where3,Desc3,Start3,End3,Figma3
+3,Tut_17,Speed x2,Where17,Desc17,Start17,End17,Figma17
+4,Tut_19,Upgrade Weapon,Where19,Desc19,Start19,End19,Figma19
+5,Tut_99999,Out of range,Where99,Desc99,Start99,End99,Figma99
+,Tutorial tình huống chỉ phát trong trường hợp cụ thể,,,,,,
+,Tut_opt_4,Upgrade Hero,Where4,Desc4,Start4,End4,Figma4

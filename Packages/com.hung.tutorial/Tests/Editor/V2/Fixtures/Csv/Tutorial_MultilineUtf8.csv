@@ -1,0 +1,6 @@
+preamble note,,,,,,
+another preamble line,,,,,,
+ID step,Tên,Điểm ra ở đâu khi nào,Miêu tả chi tiết,Điểm bắt đầu,Điểm kết thúc,Link figma
+Tut_1,"Summon Dog","Diễn ra trong gameplay","Line one
+Line two with, comma
+Line three ""quoted""","Start trigger","End trigger","https://figma.example/1"

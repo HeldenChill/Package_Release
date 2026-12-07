@@ -1,0 +1,27 @@
+{
+    "name": "Hung.Tutorial.EditorTests",
+    "rootNamespace": "Tutorial.Tests",
+    "references": [
+        "GUID:75f001829eed425bb54542b6f4bbea75",
+        "GUID:da39eb6fd5a3408ca7ac7edfa0c1aab0",
+        "GUID:27fb64647fc040f18986989de8aa6cf7",
+        "GUID:75d05e29cf3965c4bbb0705b6cd678b0",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

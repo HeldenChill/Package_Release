@@ -1,0 +1,19 @@
+{
+    "name": "Hung.Tutorial.Kit",
+    "rootNamespace": "Hung.Tutorial.Kit",
+    "references": [
+        "GUID:75f001829eed425bb54542b6f4bbea75",
+        "GUID:da39eb6fd5a3408ca7ac7edfa0c1aab0",
+        "GUID:da7356a069eddfb4cb68bb0954e140bb",
+        "GUID:a45860ab938f52e4ba57c7ee9fdd2b03"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

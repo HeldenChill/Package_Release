@@ -1,0 +1,16 @@
+{
+    "name": "Hung.Tutorial.Unity",
+    "rootNamespace": "",
+    "references": [
+        "GUID:75f001829eed425bb54542b6f4bbea75"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:43:45Z",
+  "generatedAt": "2026-12-07T05:27:06Z",
   "packages": {
     "com.hung.ai": "0.2.2",
     "com.hung.audio": "0.4.11",
@@ -25,7 +25,7 @@
     "com.hung.sync": "0.2.0",
     "com.hung.sync.simulator": "0.1.2",
     "com.hung.tools": "0.13.1",
-    "com.hung.tutorial": "0.5.0",
+    "com.hung.tutorial": "0.6.0",
     "com.hung.ui": "0.10.9",
     "com.hung.utilities": "0.2.7"
   },
@@ -58,7 +58,7 @@
     "com.hung.ui",
     "com.hung.utilities"
   ],
-  "releaseTag": "release-2026.12.04.1",
+  "releaseTag": "release-2026.12.07.1",
   "schemaVersion": 1,
-  "sourceCommit": "cd80d77082c2254d34b7c6e8d5ed918f10aa85f8"
+  "sourceCommit": "28ca7426b7006e4a5b5151de7939cacaee6b0ddf"
 }
