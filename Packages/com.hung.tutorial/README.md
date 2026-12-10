@@ -42,7 +42,11 @@ each; PetVsMonster's files are the worked examples.
 | `ITutorialAnalytics` | Your analytics SDK adapter | `PvmTutorialAnalyticsAdapter.cs` |
 
 Presentation: either the sample's `UGuiTutorialPresenter`, or `Kit.TutorialUiBridge` with the
-package canvases. The bridge loads canvases through `Hung.UI.IUIAcquisitionService` (addresses
+package canvases. Since 0.7.0 the package ships `TutorialActionsCanvas` and `CallOutCanvas` under
+`Runtime/UI/Resources/UI/`, and `new TutorialUiBridge()` (no canvas source) loads them through
+`Kit.ResourcesTutorialCanvasSource` and `UILocator.Service`: a game needs no canvas prefabs or loader.
+Delete any game copy of those two prefabs (two copies make the lookup ambiguous); both canvases are
+always in the build, even when no tutorial runs. A custom source can still load by address (addresses
 default to `UI/Hung.UI.<Canvas>.prefab`; override in the constructor), so the game authors the three
 canvas prefabs with its own art. World targets need an `ITutorialWorldProjector`
 (`TutorialWorldTargetAnchor.DefaultProjector`) and, for grid cells, a subclass overriding
@@ -55,5 +59,5 @@ re-raise it on the game's event bus if flows gate on it.
 
 ## Known limitations / sharp edges
 
-- The package ships no canvas prefabs: the PetVsMonster prefabs use game art. Author your own.
+- The package ships `TutorialActionsCanvas` and `CallOutCanvas`; `ShowContentPopup` is still game-authored.
 - `TutorialAutoTestScript` and prerequisite types are game content and stay in the game.

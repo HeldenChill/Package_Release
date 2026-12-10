@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.7.0] - 2026-12-10
+
+### Added
+- The package ships `TutorialActionsCanvas` and `CallOutCanvas` prefabs under `Runtime/UI/Resources/UI/` (built from PetVsMonster's, same look) with their art under `Runtime/UI/Art/`. Games no longer author or copy these two canvases.
+- `Kit.ResourcesTutorialCanvasSource`: default canvas source; resolves canvases through `UILocator.Service`, whose Resources provider finds the package prefabs.
+- `TutorialUiBridge.CanvasSource`; the constructor's `canvasSource` is optional and null means `ResourcesTutorialCanvasSource.Instance`.
+
+### Changed
+- `TutorialUiBridge(null)` no longer throws `ArgumentNullException`.
+- Games must delete their own `Resources/UI/TutorialActionsCanvas` / `CallOutCanvas`: a second copy makes the Resources lookup pick either one. `ShowContentPopup` is still game-authored.
+
 ## [0.6.1] - 2026-12-07
 
 ### Changed

@@ -110,15 +110,20 @@ namespace Hung.Tutorial.Kit
         /// </summary>
         System.Func<bool> _pauseGate;
 
+        /// <summary>Where canvases come from; <see cref="ResourcesTutorialCanvasSource.Instance"/> when the
+        /// constructor got null (the package ships its canvases under Resources/UI).</summary>
+        public IUIAcquisitionService CanvasSource => _canvasSource;
+
+        /// <param name="canvasSource">Null uses <see cref="ResourcesTutorialCanvasSource.Instance"/>.</param>
         public TutorialUiBridge(
-            IUIAcquisitionService canvasSource,
+            IUIAcquisitionService canvasSource = null,
             ITutorialWorldDisplay worldDisplay = null,
             Func<float> realtimeProvider = null,
             string handCanvasAddress = null,
             string calloutCanvasAddress = null,
             string contentCanvasAddress = null)
         {
-            _canvasSource = canvasSource ?? throw new ArgumentNullException(nameof(canvasSource));
+            _canvasSource = canvasSource ?? ResourcesTutorialCanvasSource.Instance;
             _worldDisplay = worldDisplay ?? NullTutorialWorldDisplay.Instance;
             HandCanvasAddress = handCanvasAddress ?? DefaultHandCanvasAddress;
             CalloutCanvasAddress = calloutCanvasAddress ?? DefaultCalloutCanvasAddress;
