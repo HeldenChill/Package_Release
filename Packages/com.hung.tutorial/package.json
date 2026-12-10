@@ -1,6 +1,6 @@
 {
   "name": "com.hung.tutorial",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "displayName": "Hung Tutorial",
   "description": "Tutorial V2 platform: engine-free graph runtime (Core), Unity host and default adapters, CSV/graph authoring tools, a Kit of generic game adapters (fact source, command bus, target resolver, progress stores, UI bridge, world target anchor), hand/callout/content-popup UI, and optional AutoTest glue.",
   "unity": "2022.3",

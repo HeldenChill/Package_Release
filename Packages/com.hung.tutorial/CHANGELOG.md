@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.7.1] - 2026-12-10
+
+### Fixed
+- `TutorialActionsCanvas` and `CallOutCanvas` used PetVsMonster's `Popup` sorting layer, which other games do not have, so the canvases were not drawn over the game UI. They now use `Default` and sort by order (10010 and 10000).
+
 ## [0.7.0] - 2026-12-10
 
 ### Added

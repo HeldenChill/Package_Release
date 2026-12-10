@@ -45,6 +45,19 @@ namespace Hung.Tutorial.Kit.Tests
             }
         }
 
+        /// <summary>A game only has the sorting layers it defines; a canvas on an unknown layer is not drawn
+        /// over the game UI. Package canvases therefore stay on Default (id 0) and sort by order.</summary>
+        [Test]
+        public void PackageCanvases_UseDefaultSortingLayer()
+        {
+            foreach (string path in new[] { PrefabPath<TutorialActionsCanvas>(), PrefabPath<CallOutCanvas>() })
+            {
+                GameObject root = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                foreach (Canvas canvas in root.GetComponentsInChildren<Canvas>(true))
+                    Assert.AreEqual(0, canvas.sortingLayerID, $"{path} / {canvas.name} uses sorting layer {canvas.sortingLayerID}, not Default");
+            }
+        }
+
         [Test]
         public void PackageCanvases_ReferenceOnlyPackageAssets()
         {
