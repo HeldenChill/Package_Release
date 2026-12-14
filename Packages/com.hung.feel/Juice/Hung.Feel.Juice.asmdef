@@ -1,0 +1,20 @@
+{
+    "name": "Hung.Feel.Juice",
+    "rootNamespace": "Hung.Feel.Juice",
+    "references": [
+        "Hung.Feel.Core",
+        "Hung.Feel.Unity",
+        "Hung.Feel.TMP",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

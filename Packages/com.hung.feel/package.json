@@ -1,0 +1,12 @@
+{
+  "name": "com.hung.feel",
+  "version": "1.3.0",
+  "displayName": "Hung Feel",
+  "description": "Game-feel (juice) engine: own tween engine (no DOTween), engine-free motion core, Unity appliers and a juice kit (punch, squash, spring, shake, fountain, flights). Zero com.hung.* dependencies.",
+  "unity": "6000.0",
+  "keywords": ["layer:0"],
+  "author": { "name": "Hung" },
+  "dependencies": {
+    "com.unity.ugui": "2.0.0"
+  }
+}
