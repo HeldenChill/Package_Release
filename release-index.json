@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:31:31Z",
+  "generatedAt": "2026-12-16T07:30:59Z",
   "packages": {
     "com.hung.ai": "0.2.2",
     "com.hung.audio": "0.4.11",
@@ -20,7 +20,7 @@
     "com.hung.liveops.spinwheel": "0.3.22",
     "com.hung.persistence": "0.2.1",
     "com.hung.services.ads": "0.10.8",
-    "com.hung.services.analytics": "0.7.12",
+    "com.hung.services.analytics": "0.7.13",
     "com.hung.services.iap": "0.10.0",
     "com.hung.skill": "0.3.21",
     "com.hung.sync": "0.2.0",
@@ -60,7 +60,7 @@
     "com.hung.ui",
     "com.hung.utilities"
   ],
-  "releaseTag": "release-2026.12.16.1",
+  "releaseTag": "release-2026.12.16.2",
   "schemaVersion": 1,
-  "sourceCommit": "3657cb7ddf4a585278dfbe74f176c5219215fd72"
+  "sourceCommit": "e1616152b2d0837f68b67b2cd07ed331b2f7b1c9"
 }

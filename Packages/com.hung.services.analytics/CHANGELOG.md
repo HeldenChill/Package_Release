@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.13] - 2026-12-16
+
+- Playbook section 8: wiring a designer tracking sheet (host facade plus lifetime and FTU rules, standard rules off, exit tracking, pointer metrics, tests, probe, bridge setup), from the BlockPaint adoption.
+
 ## [0.7.12] - 2026-12-16
 
 - Added `AI~/playbooks/adopt.md`: host adoption playbook (install, IL2CPP link.xml guard, routing, consent startup, fact wiring, glue timing, test isolation, verification) built from the PetVsMonster adoption.

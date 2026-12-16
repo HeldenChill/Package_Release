@@ -131,6 +131,45 @@ sequenceDiagram
 - **Runtime proof in the Editor:** register a `RecordingAnalyticsBackend` at `BeforeSplashScreen` behind a `SessionState` flag, play to the event, assert the recorded name and parameters, and write the records to `AutoTestReports/*.json`. PVM's probe is `PvmAnalyticsRuntimeProbe`.
 - The Editor without Firebase config files logs `TypeInitializationException` for queued Firebase events. The game keeps running. Do not take that as a device bug.
 
+## 8. Wiring a tracking sheet (BlockPaint, December 2026)
+
+Use when a designer hands over event sheets (an FTU sheet and a lifetime sheet). BlockPaint's code is in `Assets/Scripts/Gameplay/Tracking/`.
+
+```mermaid
+flowchart LR
+    Game[Game call sites] --> Facade[Host facade]
+    Facade --> Facts[Feature, StageStart, StageEnd facts]
+    Facts --> Life[Lifetime rule]
+    Facts --> Ftu[FTU rule gated by IsFtu]
+    Life --> Emit[Emit ftu false]
+    Ftu --> Emit2[Emit ftu true adds prefix]
+```
+
+- **One host facade, two host rules.** Game code calls only the facade (`LevelStart`, `LevelEnd`, `BoosterUse`, ...). The facade sends `Feature` facts with host ids (`bp.level_end`) plus `StageStart`/`StageEnd`. A lifetime rule emits with `ftu: false`. An FTU rule returns early unless `ctx.IsFtu`, then emits with `ftu: true`, so the emitter adds `ftu_` and the rule passes names without it.
+- **Sheet-only output:** create `Resources/HungTrackingSettings` with `useStandardRules: 0`. Otherwise the standard pack also sends `stage_start`, `open_app`, `login_day` and the rest. A minimal YAML with `enabled: 1` and `useStandardRules: 0` is enough; missing fields keep code defaults.
+- **`featureEvents` gates only the standard `FeatureRule`.** Every `Feature` fact still reaches every registered rule, so host rules can use any id with an empty list.
+- **FTU semantics:** `IsFtu` is true only for the first cold start of a tracking save. A relaunch never re-enters FTU, which matches "FTU events stop after the user kills the app". In-memory state is enough for FTU-only counters.
+- **The facade owns the open-level flag.** `LevelEnd` with no open level is a no-op; `LevelStart` while open closes the old level as quit. This removes double ends (win screen then menu) and leaked counters (restart without an end).
+- **Track exits in one place.** Route every way out of a level (quit popup, revive decline, popup dismissal, retry) through one host method, and classify there (timed out without revive = fail timeout, else quit). Per-popup hooks miss dismissal paths.
+- **Count events at the source that already guards the action:** booster use where the count is decremented, revive accept after the coin check, purchases inside the buy method.
+- **Pointer metrics:** count per gesture. A stroke that paints one cell or fewer is a touch; that is how a player probes cells one at a time. Time first input at first contact, not at release.
+- **Session context:** lives and current level exist only after save data loads, so send a `Session` fact from the boot-ready point and emit `session_start` from it. Keep `session_no` in a `Counter` incremented on `ColdStart`.
+- **Category check:** every rule event is `Design`. A backend set to Product plus Revenue receives none of them; tell the owner before declaring the sheet wired.
+
+### Tests and proof
+
+- Test helper: install a pipeline with `TrackingBootstrap.Install(service, settings, InMemoryTrackingStateStore, fixed clock)`, add rules with `pipeline.Add`, call `Start()`, then clear the recorder (bootstrap sends `ColdStart`). Booting twice over the same store gives a second session, which tests "no FTU after relaunch". Add `InternalsVisibleTo` for the host test assembly to reach facade test seams (`ResetForTests`, a replaceable clock).
+- Static facade state must reset at `SubsystemRegistration` (domain reload off).
+- Runtime probe: an Editor-only component in the host assembly registers a `RecordingAnalyticsBackend` at `BeforeSplashScreen` behind a `SessionState` flag set by a bridge-callable static `Arm()`, and writes events to `AutoTestReports/*.json` on destroy. Run one AutoTest case per check.
+- Test actions that call gameplay methods directly (scripted strokes, auto-solve) bypass the pointer; pointer counters stay 0 there. Use cases that drive the simulated pointer.
+- To re-test FTU, delete `<persistentDataPath>/ComHung/Saves/{primary,backup}/analytics-tracking.save`. Probe runs create these files; remove them afterwards if none existed before.
+
+### Setup through an agent bridge
+
+- `AnalyticsSettingsWindow.LoadOrCreate()` takes no arguments and creates the settings asset. `ApplyDefines(settings)` takes an argument, so a no-argument bridge cannot call it; the owner presses the button.
+- Package tests run in the host only when the package is listed in `testables` in `Packages/manifest.json`.
+- After a manifest edit, call `UnityEditor.PackageManager.Client.Resolve` (the Editor does not resolve while unfocused).
+
 ## Verify adoption
 
 1. Package EditMode `Hung.Analytics.Tests` green in the host (add the package to `testables`).
