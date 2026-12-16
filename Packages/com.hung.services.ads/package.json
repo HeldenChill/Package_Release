@@ -1,6 +1,6 @@
 {
   "name": "com.hung.services.ads",
-  "version": "0.10.8",
+  "version": "0.10.9",
   "displayName": "Hung Services Ads",
   "description": "Ads service wrapper, vendor-isolated (neutral core + Max/AdMob/IronSource integration assemblies).",
   "unity": "2022.3",

@@ -41,3 +41,14 @@ Compose analytics and its revenue sink before provider impression callbacks can 
 - Capture current test-device or sandbox artifacts for mediation and revenue callbacks. Editor fallback behavior does not establish device SDK behavior or production fill.
 
 Record package version, build, platform, provider configuration, placement, request identity and evidence path. Distinguish source wiring, unit tests, Editor proof and device proof.
+
+## Lessons from the BlockPaint adoption (2026-12-16)
+
+- **Check the LevelPlay SDK version first.** The IronSource integration needs the API with `LevelPlayRewardedAd` (`grep -rl "class LevelPlayRewardedAd" Assets/LevelPlay`). An older SDK (namespace `com.unity3d.mediation`) fails the whole compile as soon as `HUNG_ADS_IRONSOURCE` is set. Upgrade the SDK before adding the define.
+- **The integration hardcodes PetVsMonster's LevelPlay app key and ad unit ids** (`AdsManager.cs`, `RewardedAds.cs`, `InterstitialAds.cs`, `BannerAds.cs`). A second game must not ship them; making them serialized is open package work (needs ADR-E5).
+- **Interstitial caps come from the package `GameConfig`** (global namespace, `Hung.Data`) via `Locator.Data.GetSOData<GameConfig>()`; create the asset and assign `DataManager.gameConfig`, or caps are missing. `adsCappingCount` 0 disables the watch-count cap.
+- **`Placement` is a fixed enum**; games without a matching value use `IN_GAME` and carry the real placement name separately for analytics.
+- **Explicit registration only:** `Locator.Ads` falls back to `UnsupportedAdsService`; host glue uses `ServiceSlots.TryGet<IAdsService>` and `Reward.IsCanShowFor(placement)` before showing.
+- **Host glue contract that worked:** one rewarded request in flight, exactly one callback per request, unavailable reported to the caller (the host chooses deny/grant), `ad_reward_complete` sent by the host grant path, not the glue.
+- **Register `IAdsEntitlements` reading live player data** so a mid-session NoAds purchase stops interstitials without restart.
+- **AutoTest:** install a fake host ads port before ad-button clicks; real providers never earn in Play-mode tests.

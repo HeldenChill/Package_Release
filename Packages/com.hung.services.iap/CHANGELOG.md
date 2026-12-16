@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.10.1] - 2026-12-16
+
+- Docs: `AI~/playbooks/adopt.md` lessons from the BlockPaint adoption (asmdef name, ledger registration, Play-mode-only composition, permanent-product restores, product fetch before reconcile).
+
 ## [0.10.0] - 2026-11-30
 
 - Breaking: `IAPData` serializes through `SerializedDictionary`; products stored in Odin format are not read. Removed Odin Inspector.

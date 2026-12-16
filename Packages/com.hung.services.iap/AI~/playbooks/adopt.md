@@ -46,3 +46,14 @@ Local validation and integrity protection are tamper evidence, not server author
 ## Verify adoption
 
 Verify normal runtime service assignment, catalog mapping, grant-handler composition and startup recovery. Test cancellation, rejection, deferred purchases, offline reconnect, restore/redelivery, repeated callbacks, ledger damage and crash windows around each durable transition. Capture current Android/iOS sandbox-player artifacts tied to package version and build. Fake consumer tests alone do not prove real store adoption.
+
+## Lessons from the BlockPaint adoption (2026-12-16)
+
+- **asmdef reference name is `Unity.Purchasing`** (not `UnityEngine.Purchasing`).
+- **Register `PurchaseLedgerDefinition.Create(codec, protector)` on the same persistence service as the player save**, inside the host's definition registration, and load it with `PersistencePurchaseLedger.Load(service, definition)`.
+- **Compose only in Play mode.** EditMode boot tests otherwise create a `StoreController`; guard `Initialize` with `Application.isPlaying` and keep `Build(ledgerFactory, grant)` separately testable (a throwing factory must yield `UnsupportedPurchaseIntegrityService`).
+- **Permanent products:** the grant handler answers `AlreadyGranted` whenever the entitlement is already owned, including restores that arrive with a new transaction id.
+- **Fetch products before `ReconcileAsync`** and capture `localizedPrice` / `isoCurrencyCode` from `OnProductsFetched` for `iap_success`.
+- **Pending and Deferred are not failures** for UI and analytics.
+- **A purchase button must re-check availability after boot**: the store connects asynchronously, so a button hidden on first open stays hidden unless it re-checks.
+- **Editor-only fake validator** inside `#if UNITY_EDITOR`; player builds use `UnityLocalPurchaseValidator` from the tangles found by reflection, so missing tangles reject purchases.

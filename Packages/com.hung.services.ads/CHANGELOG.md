@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.10.9] - 2026-12-16
+
+- Docs: `AI~/playbooks/adopt.md` lessons from the BlockPaint adoption (SDK version check, hardcoded LevelPlay keys, GameConfig caps, host glue contract).
+
 ## [0.10.8] - 2026-11-30
 
 - Re-pinned com.hung dependencies to their Odin-free versions.
