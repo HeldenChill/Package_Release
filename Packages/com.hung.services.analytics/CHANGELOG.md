@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.12] - 2026-12-16
+
+- Added `AI~/playbooks/adopt.md`: host adoption playbook (install, IL2CPP link.xml guard, routing, consent startup, fact wiring, glue timing, test isolation, verification) built from the PetVsMonster adoption.
+
 ## [0.7.11] - 2026-11-30
 
 - Re-pinned com.hung dependencies to their Odin-free versions.

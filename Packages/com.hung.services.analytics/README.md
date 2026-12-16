@@ -21,6 +21,8 @@ analytics/tracking assets. Suppressing error logs is not an isolation mechanism.
 
 ## Install
 
+Adopting into a game? Follow [AI~/playbooks/adopt.md](AI~/playbooks/adopt.md): it covers the IL2CPP stripping guard, routing, consent and event wiring.
+
 1. Import the SDKs you want (Firebase, AppsFlyer, AppMetrica, GameAnalytics). The GameAnalytics SDK ships as plain source with no asmdef, so the project adds `Assets/GameAnalytics/Plugins/Scripts/GameAnalyticsSDK.asmdef`; re-add it after re-importing the SDK. Enter GameAnalytics game/secret keys in `Window/GameAnalytics/Select Settings`.
 2. Open `Hung/Analytics/Settings`. It creates `Assets/Resources/HungAnalyticsSettings.asset` with one row per backend.
 3. Per row: tick **enabled**, choose the **categories** it receives, enter keys (AppsFlyer: dev key + iOS app id; AppMetrica: API key; Firebase and GameAnalytics need no key here).
