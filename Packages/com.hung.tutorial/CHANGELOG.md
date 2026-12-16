@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.7.2] - 2026-12-16
+
+### Fixed
+- `Hung.Tutorial.AutoTest` now also requires `UNITY_EDITOR || HUNG_AUTOTEST`, the same gate as `Hung.AutoTest`. Player builds failed with CS0234 (`Hung.AutoTest` missing) because the assembly compiled while its dependency was stripped.
+
 ## [0.7.1] - 2026-12-10
 
 ### Fixed

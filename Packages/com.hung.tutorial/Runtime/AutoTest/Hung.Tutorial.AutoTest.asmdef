@@ -14,7 +14,7 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": ["HUNG_TUTORIAL_AUTOTEST"],
+    "defineConstraints": ["HUNG_TUTORIAL_AUTOTEST", "UNITY_EDITOR || HUNG_AUTOTEST"],
     "versionDefines": [
         { "name": "com.hung.autotest", "expression": "0.6.0", "define": "HUNG_TUTORIAL_AUTOTEST" }
     ],
