@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.11.0] - 2026-12-18
+
+### Added
+- `LoadingScreen`: a canvas that covers the screen, runs a coroutine behind the cover, then reveals. Blocks taps and the back key, keeps a minimum hold, and still reveals when the work throws or takes too long.
+- `WindTransition` with `ClothPanel`, `BoardsPanel` and `WindFx`: a gust blows a panel in from the left, a second one blows it out to the right. Own parts implement `IWindPart`.
+
 ## [0.10.10] - 2026-12-07
 
 ### Fixed

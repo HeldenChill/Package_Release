@@ -10,6 +10,27 @@
 
 `UIManager.AcquireAsync<T>(address)` returns a typed `UIAcquireResult<T>` and uses `AddressablesUIPrefabProvider` by default. Call `SetAsyncProvider(IUIAsyncPrefabProvider)` before the first acquisition to supply a game provider. Add an `IUIAddressResolver` through the two-argument `SetAsyncProvider` overload to route the existing callback-shaped `GetUIAsync<T>(Action<T>)` through addressed acquisition; the callback receives the canvas or null once. Requests for the same canvas type and address share one in-flight load; a different address for an already loading or loaded type returns `AddressMismatch`. The manager retains successful prefab leases until it is destroyed. Without a resolver, existing `GetUI<T>()` and callback-shaped `GetUIAsync<T>(Action<T>)` remain Resources-based.
 
+## Loading screen
+
+`LoadingScreen` hides a screen swap: cover, run the work, hold, reveal. The look is the `UITransition` beside it (intro covers, outro reveals), so the same screen can use wind, a fade or anything else.
+
+```csharp
+// One empty subclass per prefab: canvases are registered by type.
+public sealed class LevelLoading : LoadingScreen { }
+
+ui.PreloadUI<LevelLoading>();                         // at boot, so the first use has no hitch
+ui.GetUI<LevelLoading>().Run(LoadLevel(), StartLevel); // false when a loading screen is already busy
+```
+
+- Prefab in `Resources/UI/<TypeName>`, saved inactive: the subclass, a `UITransition`, and the panel below it. Canvas sorting, raycaster and tap blocker are added when missing.
+- The work starts one frame after full cover, so a slow frame is never seen. Heavy work belongs there, not in `onReveal`.
+- `onReveal` runs when the cover starts to leave. Start visible animations about 0.5 s later, when there is something to see.
+- Close canvases inside the work with `CloseUIDirectly`: a normal close fades, and the fade can outlast the cover.
+- Only one loading screen runs at a time (`LoadingScreen.AnyBusy`). `Run` returns false then; keep a request that must not be lost, such as going home, and run it after `Finished`.
+- The timeout cannot cut a `WaitForSeconds` or a started `Coroutine` short. Yield an `IEnumerator`, an `AsyncOperation` or a custom yield instruction instead.
+
+Wind look: put `WindTransition` next to the subclass, then as children `WindFx` (Back), `ClothPanel` or `BoardsPanel`, your card (`IWindPart`), `WindFx` (Front). Art to supply: one sprite sheet with two boards, a wind line cross-section and a few leaves; or, for cloth, one texture as wide as the panel (screen plus 170 units each side) that repeats vertically. With `minHold` 0.14 the panel leaves 1.28 s after the tap.
+
 ## Purpose
 
 UI framework: `UIManager` facade, `UISCanvas`/`UICanvasComponent` lifecycle, canvas transitions, and reusable widgets (buttons, dropdowns, popups).
@@ -44,6 +65,7 @@ Register canvases with `CanvasRegistry`, open/close them through `UIManager`, an
 - `UIToggle` — toggle component with `SetText` label support
 - `UIBackStack` — navigation back-stack history
 - `UITransition` — transition base class
+- `LoadingScreen`, `WindTransition`, `ClothPanel`, `BoardsPanel`, `WindFx`, `IWindPart`, `WindFrame`, `WindPose` — loading screen and its wind look
 - `Hung.UI.Scoping` (`UiScope`, `UiScopePath`, `UiScopeRegistry`, `IScopedUi`) — hierarchical canvas lifetime scoping
 
 Public addressed acquisition types: `IUIAsyncPrefabProvider`, `IUIAddressResolver`, `UIPrefabLease`, `AddressablesUIPrefabProvider`, `AsyncCanvasRegistry`, `UIAcquireResult<T>`, and `UIAcquireFailure`. `UIManager.SetAsyncProvider` and `UIManager.AcquireAsync<T>` are the facade entry points.

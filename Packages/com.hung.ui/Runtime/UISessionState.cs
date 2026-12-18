@@ -11,6 +11,7 @@ namespace Hung.UI
             UICanvas.BackPushPolicy = UIBackPushPolicy.OnOpen;
             UIButton.DefaultClickSfx = true;
             UISCanvas.ResetSessionObservers();
+            LoadingScreen.ResetSession();
         }
     }
 }
