@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:56:06Z",
+  "generatedAt": "2026-12-21T20:34:31Z",
   "packages": {
     "com.hung.ai": "0.2.2",
     "com.hung.audio": "0.4.11",
@@ -10,7 +10,7 @@
     "com.hung.combat": "0.6.7",
     "com.hung.data": "0.16.0",
     "com.hung.designpattern": "0.5.4",
-    "com.hung.diagnostics": "0.2.2",
+    "com.hung.diagnostics": "0.2.3",
     "com.hung.feel": "1.3.0",
     "com.hung.framework": "0.1.2",
     "com.hung.liveops.dailygift": "0.5.14",
@@ -60,7 +60,7 @@
     "com.hung.ui",
     "com.hung.utilities"
   ],
-  "releaseTag": "release-2026.12.18.1",
+  "releaseTag": "release-2026.12.22.1",
   "schemaVersion": 1,
-  "sourceCommit": "6dc7739493ec9035cf508a81634f61935af0b1a2"
+  "sourceCommit": "5ad0a6d6009a14f71fa430c318a0d1ff1d593430"
 }

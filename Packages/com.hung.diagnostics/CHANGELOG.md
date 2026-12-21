@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to pre-1.0 SemVer convention: breaking changes bump the
 minor version, and carry a `Migration` note.
 
+## [0.2.3] - 2026-12-22
+- **Fix:** a Unity log raised inside a job that runs on the main thread (`JobHandle.Complete`) made `GameLog` call `Time.*` there. Unity throws in that case, which aborts a Burst job and leaks its temp allocations (`ALLOC_TEMP_TLS has unfreed allocations`). Seen with the Unity Transport receive job. Entries logged from any job now carry `realtime` and `frame` -1 and no `scene`, like entries from other threads. Entries logged off the main thread no longer carry `scene`.
+
 ## [0.2.2] - 2026-07-21
 - Dependency-only patch aligning package declarations with the ItemId migration release; no diagnostics API or runtime behavior changed.
 

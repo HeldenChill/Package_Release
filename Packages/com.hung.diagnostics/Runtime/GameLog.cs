@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Threading;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
+using Unity.Jobs.LowLevel.Unsafe;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Debug = UnityEngine.Debug;
@@ -173,14 +174,15 @@ namespace Hung.Diagnostics
                 return;
 
             long seq = Interlocked.Increment(ref sequence);
-            bool onMainThread = Thread.CurrentThread.ManagedThreadId == mainThreadId;
+            // JobHandle.Complete can run a job on the main thread, and Unity's main-thread-only APIs still throw there.
+            // Inside a Burst job that throw aborts the job, so the thread check alone is not enough.
+            bool canUseUnityApi = Thread.CurrentThread.ManagedThreadId == mainThreadId && !JobsUtility.IsExecutingJob;
 
             var record = new GameLogRecord
             {
                 timeUtc = DateTime.UtcNow.ToString("o"),
-                // ponytail: Time.* is main-thread-only; logMessageReceivedThreaded can fire off-thread during scene load
-                realtime = onMainThread ? Time.realtimeSinceStartup : -1f,
-                frame = onMainThread ? Time.frameCount : -1,
+                realtime = canUseUnityApi ? Time.realtimeSinceStartup : -1f,
+                frame = canUseUnityApi ? Time.frameCount : -1,
                 sequence = seq,
 
                 sessionId = sessionId,
@@ -193,7 +195,7 @@ namespace Hung.Diagnostics
 
                 data = data,
 
-                scene = GetActiveSceneName(),
+                scene = canUseUnityApi ? GetActiveSceneName() : null,
                 exception = exception?.ToString(),
                 stackTrace = ShouldIncludeStackTrace(level)
                     ? new StackTrace(2, true).ToString()

@@ -1,6 +1,6 @@
 {
   "name": "com.hung.diagnostics",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "displayName": "Hung Diagnostics",
   "description": "Structured runtime log capture (GameLog) with JSON file sink and an Editor viewer window. Zero com.hung.* dependencies.",
   "unity": "6000.0",
