@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.4] - 2026-12-25
+### Added
+- `AI~/playbooks/update-packages.md`: move `com.hung.*` pins to a newer release, from comparing two tags to the proof in the game.
+- `AI~/playbooks/adopt-packages.md`: replace a project's own code with packages.
+- `AI~/tools/check-packages.mjs`: reads a project and its packages, or a release clone, and reports shared asset IDs, equal assembly names, versions that do not fit and packages that are missing or were not checked. Needs Node and Git.
+
 ## [0.1.3] - 2026-12-25
 ### Added
 - `AI~/playbooks/unity-over-mcp.md`: what goes wrong between an agent and the Unity Editor over MCP, and what to do. The `unity-mcp` rule links it. No tool or hook change.

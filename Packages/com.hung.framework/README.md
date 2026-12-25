@@ -9,6 +9,8 @@ Doc-only. Holds the Framework-scope AI config every ComHung project shares:
 | `AI~/playbooks/` | on demand | step procedures |
 | `AI~/tools/`, `AI~/skills/`, `AI~/hooks/` | as `.claude/tools/pkg-framework-*`, `.claude/skills/pkg-framework-*`, `.claude/hooks/pkg-framework-*` | scripts and skills |
 
+`update-packages.md` and `adopt-packages.md` are the guides for every `com.hung.*` package; what is special about one package stands in that package's own `adopt.md`. `tools/check-packages.mjs` belongs to both.
+
 Project-specific values these rules need live in the project's `.claude/rules/project-values.md`.
 Edit here, bump the version, release; never edit the generated copies in a project.
 
