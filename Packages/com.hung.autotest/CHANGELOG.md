@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.0] - 2026-12-23
+### Added
+- Agent link: an agent drives the running game, in the Editor or on a phone over USB. Runtime `AgentLinkHost`, `AgentLinkServer`, `AgentLinkSession`; the game implements `IAutoTestLinkHandler`. In a player it is compiled only with both `HUNG_AUTOTEST` and `HUNG_AGENT_LINK`, listens on 127.0.0.1 only, and only when `agent-link.txt` is in `Application.persistentDataPath`.
+- `AI~/tools/agent-link.mjs`: starts the game, keeps the save safe, plays scenario files and writes a report. Recipe: `AI~/playbooks/agent-link.md`.
+- `send back` and `AgentLinkHost.CloseCovering`: close an ad that covers the game, also on phones that refuse adb input. Scenario step `waitForRealAds`.
+
 ## [0.6.2] - 2026-12-04
 ### Fixed
 - `NoFatalFailureUntilTimeout` cases no longer fail with `AUTOTEST_DEADLINE_EXCEEDED` when they run clean to the timeout. The hard deadline was checked before the pass condition at the same instant, so every clean type-4 case was reported failed (PvM BUG-261204-dce8). Decision in `AutoTestRunner.IsDeadlinePass`.

@@ -85,5 +85,18 @@ namespace Hung.AutoTest
             stringCreators.Clear();
             descriptors.Clear();
         }
+
+        /// <summary>Tests clear the registry of the game they run in; the returned action puts its assertions back.</summary>
+        internal static Action KeepStringRegistryForTests()
+        {
+            var keptCreators = new Dictionary<string, Func<AutoTestAssertionConfig, IAutoTestAssertion>>(stringCreators);
+            var keptDescriptors = new Dictionary<string, AutoTestAssertionDescriptor>(descriptors);
+            return () =>
+            {
+                ResetStringRegistryForTests();
+                foreach (var pair in keptCreators) stringCreators.Add(pair.Key, pair.Value);
+                foreach (var pair in keptDescriptors) descriptors.Add(pair.Key, pair.Value);
+            };
+        }
     }
 }

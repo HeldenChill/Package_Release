@@ -132,6 +132,10 @@ pointer.Cancel(); // ends an in-flight drag exactly once; safe to call when idle
 See `Docs/adr/ADR-E5-autotest-required-capabilities.md` for the serialized-field compatibility
 contract.
 
+## Agent link
+
+A live connection for an agent: load a level, act, read the snapshot, check an assertion, in the Editor or on a phone. The game implements `IAutoTestLinkHandler` and sets `AgentLinkHost.HandlerFactory`. Needs Node.js on the PC and, for a phone, adb. See `AI~/playbooks/agent-link.md`.
+
 ## Known debt
 - RuntimeSnapshot schema carries TD-shaped sections (PetSnapshot etc.) — pure data, no type coupling; generalize together with com.hung.combatstats.
 - AutoTestAssertionType enum carries domain members (serialized in assets) — migrate to string ids later if churn hurts.

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-21T20:34:31Z",
+  "generatedAt": "2026-12-25T05:44:00Z",
   "packages": {
     "com.hung.ai": "0.2.2",
     "com.hung.audio": "0.4.11",
-    "com.hung.autotest": "0.6.2",
+    "com.hung.autotest": "0.7.0",
     "com.hung.base": "0.33.0",
     "com.hung.character": "0.4.9",
     "com.hung.cinematics": "0.2.0",
@@ -60,7 +60,7 @@
     "com.hung.ui",
     "com.hung.utilities"
   ],
-  "releaseTag": "release-2026.12.22.1",
+  "releaseTag": "release-2026.12.25.1",
   "schemaVersion": 1,
-  "sourceCommit": "5ad0a6d6009a14f71fa430c318a0d1ff1d593430"
+  "sourceCommit": "749cbb83688fadc0e6ab28f1887c51ce2e8b2d81"
 }
