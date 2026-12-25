@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1] - 2026-12-25
+### Added
+- `AI~/playbooks/write-cases.md`: how to write cases that can really fail. `AI~/playbooks/name-cases-and-suites.md`: names of cases, suites and reports.
+### Changed
+- `AI~/playbooks/run-from-agent.md`: a trigger that is safe to send twice, waiting for the report file instead of polling a running suite, how to accept a report, kinds of red.
+- `autotest-usage` rule: links the case guide and names the public property `AutoStopPlayModeOnFinish`. No runtime change.
+
 ## [0.7.0] - 2026-12-23
 ### Added
 - Agent link: an agent drives the running game, in the Editor or on a phone over USB. Runtime `AgentLinkHost`, `AgentLinkServer`, `AgentLinkSession`; the game implements `IAutoTestLinkHandler`. In a player it is compiled only with both `HUNG_AUTOTEST` and `HUNG_AGENT_LINK`, listens on 127.0.0.1 only, and only when `agent-link.txt` is in `Application.persistentDataPath`.

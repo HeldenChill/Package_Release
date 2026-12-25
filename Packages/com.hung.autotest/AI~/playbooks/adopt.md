@@ -1,6 +1,6 @@
 # Adopt the AutoTest package
 
-Use when adding `com.hung.autotest` to a host game. API overview: [package README](../../README.md). To execute an authored case through Unity MCP, use [run from the agent](run-from-agent.md).
+Use when adding `com.hung.autotest` to a host game. API overview: [package README](../../README.md). To write a case, use [write cases you can trust](write-cases.md). To execute an authored case through Unity MCP, use [run from the agent](run-from-agent.md).
 
 ## Keep meaning in host glue
 
@@ -30,6 +30,8 @@ flowchart LR
 Declare required capabilities before execution. Missing capability is a setup failure, not an assumed success. Optional `Hung.AutoTest.FakeInput` requires the appropriate input/UI dependencies; capability availability alone does not prove a gesture hit the intended target.
 
 Host snapshot extensions use host-owned serializable DTOs, stable unique IDs and deterministic ordering. Keep malformed/missing extension handling explicit. Assertions can prove only what snapshots and events observe. Restore fake devices, gestures, subscriptions and scenario state during cleanup, including partial failure.
+
+Two defaults surprise a new host, both explained in [write cases you can trust](write-cases.md): a new case starts with a default assertion list made for wave-defense games, and Unity drops fake input while the Editor is not in front unless the host changes the input settings for the run.
 
 ## Run and inspect evidence
 

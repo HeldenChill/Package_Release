@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.3] - 2026-12-25
+### Added
+- `AI~/playbooks/unity-over-mcp.md`: what goes wrong between an agent and the Unity Editor over MCP, and what to do. The `unity-mcp` rule links it. No tool or hook change.
+
 ## [0.1.2] - 2026-10-10
 ### Changed
 - validate-bug-ledger.ps1: delegate collection and multi-domain ledger validation to shared validator validate-bug-memory.js when present; add -ProjectPath and -RecordsDirectory parameters while preserving backward compatibility.

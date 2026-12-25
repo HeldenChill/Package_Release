@@ -75,6 +75,8 @@ Claude Code  →  MCP server (uvx)  →  Unity Editor
 
 ## Tool gotchas
 
+Timeouts, stuck test jobs, `execute_code` limits, reloads: read playbook `unity-over-mcp.md` of `com.hung.framework` (listed in `.cursor/pkg-ai-index.md`).
+
 - **Asset-scope IDs don't resolve.** Instance IDs from `manage_prefabs get_hierarchy` are NOT
   usable in `manage_components` or component resources. Call `open_prefab_stage` first, then
   `find_gameobjects` for live scene IDs.

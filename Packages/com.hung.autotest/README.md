@@ -141,6 +141,14 @@ A live connection for an agent: load a level, act, read the snapshot, check an a
 - AutoTestAssertionType enum carries domain members (serialized in assets) — migrate to string ids later if churn hurts.
 - CLI: `-autoTestSuite <path> -autoTestReadyTimeout <s> -autoTestGameplayScene <name>` via `Hung.AutoTest.Editor.AutoTestCliRunner.RunSuiteFromCommandLine`.
 
-## AI adoption playbook
+## AI playbooks
 
-[Adopt this package](AI~/playbooks/adopt.md) covers reusable host composition and evidence requirements. Product-specific setup and runtime proof belong in the consuming project.
+| Playbook | Use when |
+|---|---|
+| [Adopt this package](AI~/playbooks/adopt.md) | adding the package to a game: host composition and evidence requirements |
+| [Write cases you can trust](AI~/playbooks/write-cases.md) | adding or changing a case, assertion or executor |
+| [Name cases and suites](AI~/playbooks/name-cases-and-suites.md) | adding, renaming or reviewing case and suite assets |
+| [Run from the agent](AI~/playbooks/run-from-agent.md) | running cases in the Editor and reading the result |
+| [Agent link](AI~/playbooks/agent-link.md) | driving the running game, also on a phone |
+
+Product-specific setup and runtime proof belong in the consuming project.
